@@ -1,4 +1,4 @@
-![P4-NetFPGA-logo](images/P4-NetFPGA_logo.png)
+![P4-NetFPGA-logo](P4-NetFPGA_logo.png)
 
 This project provides an environment to develop and test P4 programs using the Xilinx P4-SDNet toolchain within the NetFPGA SUME reference switch design.
 
