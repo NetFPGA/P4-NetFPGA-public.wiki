@@ -73,7 +73,7 @@ The Xilinx P4-SDNet toolchain creates an HDL module, which is then wrapped in a 
 Xilinx P4-SDNet
 ---------------
 
-The Xilinx P4-SDNet compiler is the centerpiece of the P4-NetFPGA workflow. It compiles P4 programs that target the SimpleSumeSwitch architecture into HDL. 
+The Xilinx P4-SDNet compiler is the centerpiece of the P4-NetFPGA workflow. It compiles P4 programs that target the SimpleSumeSwitch architecture into a single HDL module that has standard AXI-Stream packet interfaces and an AXI-Lite control interface. The SDNet output is engineered for 100G rates so is able to easily handle the aggregate 40G rate in the SUME reference switch design. See [here](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html) for more information about the Xilinx SDNet tools.
 
 ---
 
@@ -146,8 +146,8 @@ Workflow Steps
 
 ---
 
-Tips: Writing P4 Programs
--------------------------
+Writing P4 Programs
+-------------------
 
 This repository currently supports the Xilinx P4_16 frontend compiler. See [here](http://p4.org/wp-content/uploads/2016/12/P4_16-prerelease-Dec_16.html) for a link to the current standard for the P4_16 language. Also go to [P4.org](http://p4.org/) for more information about the open source P4 language consortium.
 
@@ -160,10 +160,16 @@ The Xilinx P4-SDNet specifies a few additional annotations that can be used in P
 
 See the section "P4-NetFPGA Extern Library" for more information about using and writing extern functions.
 
+**Table Types:**
+
+* `exact` - 
+* `ternary` -
+* `lpm` - 
+
 ---
 
-Tips: Writing gen_testdata.py
------------------------------
+Writing gen_testdata.py
+-----------------------
 
 The `gen_testdata.py` script makes heavy use of the python scapy module. Scapy is a very convenient and easy to use packet maniplation library. It allows you to define arbitrary packets and even define your own header types (see `switch_calc_headers.py` for an example). The `gen_testdata.py` script MUST generate:
 
