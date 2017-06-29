@@ -219,6 +219,8 @@ Name          | Description
 [ifElseRAW][] | Two RAWs, one each for when a predicate is true or false
 [Sub][]       | IfElseRAW with stateful subtraction capability
 
+**IMPORTANT:** each stateful atom (i.e. register) can only be accessed *one* time in the P4 code. Multiple calls to the extern function will generate multiple instances of the atom and you will likely get unexpected results.
+
 **Stateless Extern Functions**
 
 Name            | Description   
@@ -237,6 +239,7 @@ Name            | Description
 [timestamp]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Timestamp-Extern-Function
 
 **Adding new extern functions:**
+
 It is very easy to add new extern functions to the workflow. Implement the extern function and simply add an entry to the ${SUME_SDNET}/bin/extern_data.py file. Each entry is a python dictionary with two keys:
 
 1. "template_file" - specifies the path to the extern function template relative to the ${SUME_SDNET}/templates directory.
@@ -250,6 +253,8 @@ Command                 | Description
 "addr_width"            | The size (in bits) of the address space allocated to the extern function. Specified by the P4 programmer using the `@Xilinx_ControlWidth` annotation.
 "input_width(field)"  | The width (in bits) of a particular input field.
 "output_width(field)" | The width (in bits) of a particular output field.
+
+If a P4 program instantiates an extern function with a control width greater than 0 the P4->NetFPGA tools will automatically generate a `<prefix_name>_cpu_regs` module that can be used in the extern module. It is designed to make it easy to expose control registers using the AXI-Lite interface.
 
 Users that implement new extern functions are highly encouraged to contribute them to the P4->NetFPGA project so others can use them as well.
 
