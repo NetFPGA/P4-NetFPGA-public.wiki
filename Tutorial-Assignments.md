@@ -1,4 +1,4 @@
-[Home](https://bitbucket.org/sibanez/netfpga-sume-sdnet/wiki/Home)
+[Home](https://github.com/NetFPGA/P4-NetFPGA-public/wiki)
 ------
 
 ---
@@ -38,7 +38,7 @@ To complete these assignments you will need to flush out the remainder of the pr
 Assignment 1: Switch Calculator
 -------------------------------
 
-This is a simple tutorial which demonstrates many of the basic features of the P4-NetFPGA workflow. In this assignment, you will write a P4 program that configures the NetFPGA SUME switch to act as a simple calculator and key-value store. 
+This is a simple tutorial which demonstrates many of the basic features of the P4->NetFPGA workflow. In this assignment, you will write a P4 program that configures the NetFPGA SUME switch to act as a simple calculator and key-value store. 
 
 The operations that will be supported are:
 
@@ -69,7 +69,7 @@ In summary, the switch will perform the following tasks:
 
 The following image shows how the operands and registers should be used to perform the various functions:
 
-![switch_calc_ops.png](https://bitbucket.org/repo/jp6axo/images/3452958472-switch_calc_ops.png)
+![switch_calc_ops.png](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/switch_calc_ops.png)
 
 What to do:
 -----------
@@ -164,10 +164,10 @@ Hints:
 
 * Writing the P4 program:
     * You can check if your P4 program will compile by entering into the `$P4_PROJECT_DIR/src` directory and running `$ make`
-    * You will need to use one of the register atom externs available in the P4-NetFPGA library. In this case, we have already instantiated the `const_reg_rw` atom for you, but you will need to use it in the control flow. These registers can only be accessed **one** time in the P4 code.
+    * You will need to use one of the register atom externs available in the P4->NetFPGA library. In this case, we have already instantiated the `const_reg_rw` atom for you, but you will need to use it in the control flow. These registers can only be accessed **one** time in the P4 code.
 
 * Debugging tools:
-    * While running the SDNet simulations, if you find that you have an error in the tuple (metadata) you can use the `$ $SUME_SDNET/bin/sss_sdnet_tuples.py --parse <binary_tuple_data>` command to see the sume_metadata values.
+    * While running the SDNet simulations, if you find that you have an error in the tuple (metadata) you can use the `$ $P4_PROJECT_DIR/testdata/sss_sdnet_tuples.py --parse <hex_tuple_data> <type>` command to see the metadata values (`<type>` may be either `sume` or `digest`).
     * Use python scapy's `rdpcap()`, `Packet.show()`, and `hexdump()` commands to debug an error in the packet. Or alternatively, just go ahead and run the SUME simulation which will generate a file of logged and expected packets in `$NF_DESIGN_DIR/test`. Then use the `$ $SUME_SDNET/bin/nf_sim_compare_axi_logs.py --log <logged_file> --expect <expected_file>` to determine where the error is.
 
 ---
@@ -175,7 +175,7 @@ Hints:
 Assignment 2: TCP Monitor
 -------------------------
 
-This tutorial is designed to give users experience writing stateful P4 programs by utilizing some of the register atoms available in the P4-NetFPGA extern library.
+This tutorial is designed to give users experience writing stateful P4 programs by utilizing some of the register atoms available in the P4->NetFPGA extern library.
 
 In this assignment, you will write a P4 program to configure the NetFPGA SUME to perform some basic TCP connection monitoring. Recall that a TCP connection is established with the 3-way handshake (SYN, SYN-ACK, ACK) and in general, completes after a FIN packet is sent in both directions. For the purposes of this assignment, we will define a *flow* as all of the packets with a particular 5-tuple ID (srcIP, dstIP, protocol, source_port, destination_port); a flow starts with a packet that has the SYN bit set and ends with a packet that has the FIN bit set. Note that using this definition, each TCP connection consists of two flows, one in each direction.
 
