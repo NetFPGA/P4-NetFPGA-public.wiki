@@ -26,6 +26,6 @@ extern void <reg_name>_reg_raw<T, D>(in T index,
 
 * `result` - the latest value of the register at the specified index (i.e. after modification)
 
-* `@Xilinx_MaxLatency` - allows P4 programmer to specify the number of clock cycles to complete the extern operation. This particular extern is designed to complete in 1 clock cycle.
+* `@Xilinx_MaxLatency` - allows P4 programmer to specify the number of clock cycles to complete the extern operation.
 
 * `@Xilinx_ControlWidth` - allows P4 programmer to specify the width of the address space allocated to this register. This should usually always be equal to the width of the index field so that the control-plane can access all register entries.

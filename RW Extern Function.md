@@ -22,6 +22,6 @@ extern void <reg_name>_reg_rw<T, D>(in T index,
 
 * `result` - the output, if REG_READ is specified then result will be equal to the current value of register at the specified index. If REG_WRITE is specified then result will be equal to newValue.
 
-* `@Xilinx_MaxLatency` - allows P4 programmer to specify the number of clock cycles to complete the extern operation. This particular extern is designed to complete in 1 clock cycle.
+* `@Xilinx_MaxLatency` - allows P4 programmer to specify the number of clock cycles to complete the extern operation.
 
 * `@Xilinx_ControlWidth` - allows P4 programmer to specify the width of the address space allocated to this register. This should usually always be equal to the width of the index field so that the control-plane can access all register entries.
