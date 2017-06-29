@@ -173,9 +173,9 @@ This is the file in the $P4_PROJECT_DIR/src/ directory that contains commands us
 
 Table Type  | Command
 :-----------| :------------
-exact       | `table_cam_add_entry <table_name> <action_name> <keys> => <action_data (space separated)>`
-ternary     | `table_tcam_add_entry <table_name> <entry_address> <action_name> <key1/mask1 ... keyN/maskN> => <action_data (space separated)>`
-lpm         | `table_lpm_add_entry <table_name> <action_name> <key>/<prefix_length> => <action_data (space separated)>`
+`exact`       | `table_cam_add_entry <table_name> <action_name> <keys> => <action_data (space separated)>`
+`ternary`     | `table_tcam_add_entry <table_name> <entry_address> <action_name> <key1/mask1 ... keyN/maskN> => <action_data (space separated)>`
+`lpm`         | `table_lpm_add_entry <table_name> <action_name> <key>/<prefix_length> => <action_data (space separated)>`
 
 The commands listed above are currently the only ones supported by the commands.txt file.
 
