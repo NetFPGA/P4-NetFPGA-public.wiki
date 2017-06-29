@@ -6,14 +6,14 @@
 Workflow Overview
 =================
 
-This page describes the following aspects of the P4-NetFPGA workflow:
+This page describes the following aspects of the P4->NetFPGA workflow:
 
 * P4 Target Architecture for the NetFPGA SUME Platform
 * Xilinx P4-SDNet
 * Workflow Steps
 * Writing P4 Programs
-* Writing gen_testdata.py
-* P4-NetFPGA Extern Library
+* Testing P4 Programs
+* P4->NetFPGA Extern Library
 * API / CLI
 * Limitations
 
@@ -73,7 +73,7 @@ The Xilinx P4-SDNet toolchain creates an HDL module, which is then wrapped in a 
 Xilinx P4-SDNet
 ---------------
 
-The Xilinx P4-SDNet compiler is the centerpiece of the P4-NetFPGA workflow. It compiles P4 programs that target the SimpleSumeSwitch architecture into a single HDL module that has standard AXI-Stream packet interfaces and an AXI-Lite control interface. The SDNet output is engineered for 100G rates so is able to easily handle the aggregate 40G rate in the SUME reference switch design. See [here](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html) for more information about the Xilinx SDNet tools.
+The Xilinx P4-SDNet compiler is the centerpiece of the P4->NetFPGA workflow. It compiles P4 programs that target the SimpleSumeSwitch architecture into a single HDL module that has standard AXI-Stream packet interfaces and an AXI-Lite control interface. The SDNet output is engineered for 100G rates so is able to easily handle the aggregate 40G rate in the SUME reference switch design. See [here](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html) for more information about the Xilinx SDNet tools.
 
 ---
 
@@ -149,36 +149,49 @@ Workflow Steps
 Writing P4 Programs
 -------------------
 
-This repository currently supports the Xilinx P4_16 frontend compiler. See [here](http://p4.org/wp-content/uploads/2016/12/P4_16-prerelease-Dec_16.html) for a link to the current standard for the P4_16 language. Also go to [P4.org](http://p4.org/) for more information about the open source P4 language consortium.
+This repository currently supports the Xilinx P4_16 frontend compiler. See [here](https://p4lang.github.io/p4-spec/docs/P4-16-v1.0.0-spec.pdf) for a link to the current standard for the P4_16 language. Also go to [P4.org](http://p4.org/) for more information about the open source P4 language consortium.
 
-The Xilinx P4-SDNet specifies a few additional annotations that can be used in P4 programs:
+Xilinx P4-SDNet specifies a few additional annotations that can be used in P4 programs:
 
-* `@Xilinx_MaxPacketRegion()` - declares the largest packet size (in bits) the parser/deparser needs to support.
-* `@Xilinx_MaxLatency()` - the maximum number of clock cycles an extern function needs to complete.
-* `@Xilinx_ControlWidth()` - the size in bits of the address space to allocate to an extern function. 
-* `@Xilinx_ExternallyConnected()`
+* `@Xilinx_MaxPacketRegion()` - for parser/deparser; declares the largest packet size (in bits) the parser/deparser needs to support.
+* `@Xilinx_MaxLatency()` - for externs; the maximum number of clock cycles an extern function needs to complete.
+* `@Xilinx_ControlWidth()` - for externs; the size in bits of the address space to allocate to an extern function. 
+* `@Xilinx_ExternallyConnected()` - for tables; pulls the table's request and response tuples to the top
+level of the design
 
-See the section "P4-NetFPGA Extern Library" for more information about using and writing extern functions.
+See the section "P4->NetFPGA Extern Library" for more information about using and writing extern functions.
 
 **Table Types:**
+There are 3 types of tables that can be used in P4 programs:
 
-* `exact` - 
-* `ternary` -
-* `lpm` - 
+* `exact` - match exactly on the specified header or metadata field then perform the desired action. Can specify multiple keys to match on.
+* `ternary` - match exactly on some desired subset of the specified keys.
+* `lpm` - match on the entry in the table that shares the longest prefix match with the specified key. Can only specify one key.
+
+**Commands.txt:**
+This is the file in the $P4_PROJECT_DIR/src/ directory that contains commands used to populate table entries. Below is the format of the commands used to populate table entries in each type of table:
+
+Table Type  | Command
+:-----------| :------------
+exact       | `table_cam_add_entry <table_name> <action_name> <keys> => <action_data (space separated)>`
+ternary     | `table_tcam_add_entry <table_name> <entry_address> <action_name> <key1/mask1 ... keyN/maskN> => <action_data (space separated)>`
+lpm         | `table_lpm_add_entry <table_name> <action_name> <key>/<prefix_length> => <action_data (space separated)>`
+
+The commands listed above are currently the only ones supported by the commands.txt file.
 
 ---
 
-Writing gen_testdata.py
------------------------
+Testing P4 Programs
+-------------------
 
-The `gen_testdata.py` script makes heavy use of the python scapy module. Scapy is a very convenient and easy to use packet maniplation library. It allows you to define arbitrary packets and even define your own header types (see `switch_calc_headers.py` for an example). The `gen_testdata.py` script MUST generate:
+Test your P4 program by writing a `gen_testdata.py` script in the $P4_PROJECT_DIR/testdata directory. The `gen_testdata.py` script makes heavy use of the python scapy module. Scapy is a very convenient and easy to use packet manipulation library. It allows you to define arbitrary packets and even define your own header types (see `switch_calc_headers.py` for an example). The `gen_testdata.py` script *must* generate:
 
 * `src.pcap` - the packets to feed through the P4 switch
 * `dst.pcap` - the packets to expect at the output of the P4 switch
 * `Tuples_in.txt` - the metadata associated with each packet in `src.pcap`
 * `Tuples_expect.txt` - the metadata associated with each packet in `dst.pcap`
 
-The files listed above are used in the initial SDNet simulation. The file `$SUME_SDNET/bin/sss_sdnet_tuples.py` can be used to facilitate creation of the `Tuples_in.txt` and `Tuples_expect.txt` files for projects that target the SimpleSumeSwitch architecture. For each packet, update `sume_tuple_in` and `sume_tuple_expect` and subsequently call `write_tuples()` to add a line to the `Tuples_*.txt` files.
+The files listed above are used in the initial SDNet simulation. The file `$P4_PROJECT_DIR/testdata/sss_sdnet_tuples.py` can be used to facilitate creation of the `Tuples_in.txt` and `Tuples_expect.txt` files for projects that target the SimpleSumeSwitch architecture. For each packet, update `sume_tuple_in`, `dig_tuple_in`, `sume_tuple_expect`, and `dig_tuple_expect` and subsequently call `write_tuples()` to add a line to the `Tuples_*.txt` files.
 
 It is recommended that the `gen_testdata.py` script also generate:
 
@@ -187,46 +200,48 @@ It is recommended that the `gen_testdata.py` script also generate:
 
 These are files that can be used in the SUME simulations. The script should also set the time field for each applied packet so that they can be applied in the correct order for the SUME simulation.
 
-The `${NF_DESIGN_DIR}/test/sim_learning_default/run.py` script runs a SUME simulation. It may make use of the packet traces generated by the `gen_tesdata.py` script or it may create new packets and use those. See [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations) for more details about writing the `run.py` script.
+The `${NF_DESIGN_DIR}/test/sim_switch_default/run.py` script runs a SUME simulation. It may make use of the packet traces generated by the `gen_tesdata.py` script or it may create new packets and use those. See [here](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/NetFPGA-SUME-Simulations) for more details about writing the `run.py` script.
 
 ---
 
-P4-NetFPGA Extern Library
+P4->NetFPGA Extern Library
 -------------------------
 
 Extern functions are designed to allow P4 programers to utilize custom logic in their P4 programs. For the NetFPGA platform, these extern functions must be implemented in HDL (or perhaps some high-level language that generates HDL). In an effort to abstract away the HDL details from the P4 developer, the P4-NetFPGA workflow provides a library of extern functions that can be used in P4 programs. The stateful atomic externs are inspired by the [Domino](http://yuba.stanford.edu/~nickm/papers/domino-sigcomm-16.pdf) atoms. The following tables describes the currently supported extern functions:
 
 **Stateful Atomic Extern Functions**
 
-Name        | Description   
-:-----------| :------------
-[RW][]      | Read or write state
-[RAW][]     | Read, add to, or overwrite state
-[PRAW][]    | Either perform RAW or don't perform RAW based on predicate
+Name          | Description   
+:-------------| :------------
+[RW][]        | Read or write state
+[RAW][]       | Read, add to, or overwrite state
+[PRAW][]      | Either perform RAW or don't perform RAW based on predicate
+[ifElseRAW][] | Two RAWs, one each for when a predicate is true or false
+[Sub][]       | IfElseRAW with stateful subtraction capability
 
 **Stateless Extern Functions**
 
-Name           | Description   
-:--------------| :------------
-[LRC][]        | longitudinal redundancy check, simple hash function 
+Name            | Description   
+:---------------| :------------
+[IP Checksum][] | Given an IP header, compute the IP checksum
+[LRC][]         | longitudinal redundancy check, simple hash function 
 [timestamp][]   | generate timestamp (measure in clock cycles, granularity of 5ns)
 
-[RW]: https://bitbucket.org/sibanez/netfpga-sume-sdnet/wiki/RW%20Extern%20Function
-[RAW]: https://bitbucket.org/sibanez/netfpga-sume-sdnet/wiki/RAW%20Extern%20Function
-[PRAW]: https://bitbucket.org/sibanez/netfpga-sume-sdnet/wiki/PRAW%20Extern%20Function
-[LRC]: https://bitbucket.org/sibanez/netfpga-sume-sdnet/wiki/LRC%20Extern%20Function
-[timestamp]: https://bitbucket.org/sibanez/netfpga-sume-sdnet/wiki/Timestamp%20Extern%20Function
+[RW]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/RW-Extern-Function
+[RAW]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/RAW-Extern-Function
+[PRAW]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/PRAW-Extern-Function
+[ifElseRAW]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/ifElseRAW-Extern-Function
+[Sub]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Sub-Extern-Function
+[IP Checksum]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/IP-Checksum-Extern-Function
+[LRC]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/LRC-Extern-Function
+[timestamp]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Timestamp-Extern-Function
 
 ---
 
 API / CLI
 ---------
 
-Both a python and C API are generated by the workflow and and can be used to manipulate the registers and tables instantiated in the P4 program. This workflow currently supports API functions for exact match (CAM) tables and work is currently on going to support API functions for ternary match and LPM match tables as well.
-
-The developer can choose whether they want to write their control-plane in C or in Python. The tools generate a file in the `${P4_PROJECT_DIR}/sw/API` folder called `starter.c`, which is meant to serve as a starter file for developers who want to use the C API.
-
-The tools also generates a file in `${P4_PROJECT_DIR}/sw/CLI` called `p4_tables_api.py` that exposes a python API for developers who prefer that option.
+Both a python and C API are generated by the workflow and and can be used to manipulate the registers and tables instantiated in the P4 program. The C API is generated directly by P4-SDNet and the files are copied into the `${P4_PROJECT_DIR}/sw/API` directory. The python API is simply a wrapper around these C API functions to make it easy for developers to write python programs to control their switch designs. The python API files are called `p4_tables_api.py` and `p4_regs_api.py` and reside inside the `${P4_PROJECT_DIR}/sw/CLI` directory.
 
 The tools generate an interactive command line environment that can be used to query compile time information about the generated P4 design, as well as interact with the physical switch when it is loaded onto the FPGA. Run: `$ ./P4_SWITCH_CLI.py` to enter the environment, type `help` to see a list of commands and their documentation.
 
@@ -237,7 +252,7 @@ Limitations
 
 * Registers that are accessed from the control plane must be limited to 32-bits wide. As this is the width of the SUME control data bus.
 
-* While the Xilinx P4-SDNet toolchain supports 3 table match types: exact, ternary, lpm. The ternary and lpm match types have not been integrated into the P4-NetFPGA workflow yet.
+* All P4 designs must have at least one table or extern function with a control interface. This is because the HDL wrapper module currently assumes the SimpleSumeSwitch module will have an AXI-Lite control interface.
 
 ---
 
