@@ -236,6 +236,23 @@ Name            | Description
 [LRC]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/LRC-Extern-Function
 [timestamp]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Timestamp-Extern-Function
 
+**Adding new extern functions:**
+It is very easy to add new extern functions to the workflow. Implement the extern function and simply add an entry to the ${SUME_SDNET}/bin/extern_data.py file. Each entry is a python dictionary with two keys:
+
+1. "template_file" - specifies the path to the extern function template relative to the ${SUME_SDNET}/templates directory.
+2. "replacements" - a python dictionary that specifies patterns to replace in template file and what to replace the patterns with. The supported commands are:
+
+Command                 | Description
+:-----------------------| :------------
+"module_name"           | The name of the module. This is determined by the P4-SDNet compiler and so must be replaced in the template file.
+"extern_name"           | The full name of the extern function. This is also determined by the P4-SDNet compiler and so must be replaced in the template file.
+"prefix_name"           | The name given to the extern function by the P4 programmer. For example, for an extern function called `pktCnt_reg_raw` the "prefix_name" would be called `pktCnt`.
+"addr_width"            | The size (in bits) of the address space allocated to the extern function. Specified by the P4 programmer using the `@Xilinx_ControlWidth` annotation.
+"input_width(field)"  | The width (in bits) of a particular input field.
+"output_width(field)" | The width (in bits) of a particular output field.
+
+Users that implement new extern functions are highly encouraged to contribute them to the P4->NetFPGA project so others can use them as well.
+
 ---
 
 API / CLI
