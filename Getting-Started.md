@@ -28,7 +28,7 @@ Steps for initial setup:
 
 4. Update environment variables:
 
-    * Edit `NetFPGA-SUME-SDNet/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
+    * Edit `P4-NetFPGA/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
 
 5. Build the SUME hardware library cores and some software to access registers:
 
