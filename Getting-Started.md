@@ -66,7 +66,7 @@ export LM_LICENSE_FILE= ...
     [root@nf-test109 sume_riffa_v1_0_0]# make all
     [root@nf-test109 sume_riffa_v1_0_0]# make install
     [root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa
-    [root@nf-test109 sume_riffa_v1_0_0]# lsmod sume_riffa
+    [root@nf-test109 sume_riffa_v1_0_0]# lsmod | grep sume_riffa
 ```
 
 ---
