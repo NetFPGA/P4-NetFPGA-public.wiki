@@ -30,7 +30,26 @@ Steps for initial setup:
 
     * Edit `P4-NetFPGA/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
 
-5. Build the SUME hardware library cores and some software to access registers:
+5. Environment Setup: It is recommended that users add the following lines to their ~/.bashrc file
+(adjusted to use your specific paths). And run `$ source ~/.bashrc`
+
+```
+##### Vivado #####
+source /opt/Xilinx/Vivado/2016.4/settings64.sh
+
+#### P4-NetFPGA #####
+source ~/projects/P4-NetFPGA-live/tools/settings.sh
+
+#### SDNet ####
+export PATH=/opt/Xilinx/SDNet/2017.1/bin:$PATH
+source /opt/Xilinx/SDNet/2017.1/settings64.sh
+
+# point to Vivado license file and SDNet license file
+export XILINXD_LICENSE_FILE= ... 
+export LM_LICENSE_FILE= ... 
+```
+
+6. Build the SUME hardware library cores and some software to access registers:
 
     `$ cd $SUME_FOLDER/lib/hw/xilinx/cores/tcam_v1_1_0/ && make update && make`
 
@@ -42,7 +61,7 @@ Steps for initial setup:
 
     `$ cd $APPS_FOLDER && make`
 
-6. Build and load the SUME drivers:
+7. Build and load the SUME drivers:
 
 ```
     [root@nf-test109 ~]# cd $DRIVER_FOLDER
@@ -111,25 +130,6 @@ Tips:
 * **Creating a New P4 Project:** Run the following command when you would like to create a new P4 project. It will create a template project in `$SUME_SDNET/projects/` to get you up and running quickly.
 
     `$ $SUME_SDNET/bin/make_new_p4_proj.py <P4_PROJECT_NAME>`
-
-* **Environment Setup:** It is recommended that users add the following lines to their ~/.bashrc file
-(adjusted to use your specific paths):
-
-```
-##### Vivado #####
-source /opt/Xilinx/Vivado/2016.4/settings64.sh
-
-#### P4-NetFPGA #####
-source ~/projects/P4-NetFPGA-live/tools/settings.sh
-
-#### SDNet ####
-export PATH=/opt/Xilinx/SDNet/2017.1/bin:$PATH
-source /opt/Xilinx/SDNet/2017.1/settings64.sh
-
-# point to Vivado license file and SDNet license file
-export XILINXD_LICENSE_FILE= ... 
-export LM_LICENSE_FILE= ... 
-```
 
 * Review the reference projects in `$SUME_SDNET/projects/` and go through the [tutorial assignments](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Tutorial-Assignments).
 
