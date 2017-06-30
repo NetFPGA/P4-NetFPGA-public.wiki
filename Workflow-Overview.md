@@ -280,3 +280,5 @@ Limitations
 
 FAQ
 ---
+
+See [this page](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/FAQ) for a set of frequently asked questions.
