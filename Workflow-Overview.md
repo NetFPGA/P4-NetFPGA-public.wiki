@@ -14,7 +14,7 @@ This page describes the following aspects of the P4->NetFPGA workflow:
 * [Writing P4 Programs](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#writing-p4-programs)
 * [Testing P4 Programs](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#testing-p4-programs)
 * [P4->NetFPGA Extern Library](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#p4-netfpga-extern-library)
-* [API / CLI](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#api-cli)
+* [API / CLI](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#api--cli)
 * [Limitations](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#limitations)
 
 ---
