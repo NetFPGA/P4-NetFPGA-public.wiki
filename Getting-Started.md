@@ -28,9 +28,27 @@ Steps for initial setup:
 
 4. Update environment variables:
 
-    * Edit `NetFPGA-SUME-SDNet/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
+    * Edit `P4-NetFPGA/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
 
-5. Build the SUME hardware library cores and some software to access registers:
+5. Environment Setup: It is recommended that users add the following lines to their ~/.bashrc file
+(adjusted to use your specific paths). And run `$ source ~/.bashrc`
+
+```
+##### Vivado #####
+source /opt/Xilinx/Vivado/2016.4/settings64.sh
+
+#### P4-NetFPGA #####
+source ~/projects/P4-NetFPGA-live/tools/settings.sh
+
+#### SDNet ####
+export PATH=/opt/Xilinx/SDNet/2017.1/bin:$PATH
+source /opt/Xilinx/SDNet/2017.1/settings64.sh
+
+# point to Vivado license file and SDNet license file
+export XILINXD_LICENSE_FILE= ... 
+```
+
+6. Build the SUME hardware library cores and some software to access registers:
 
     `$ cd $SUME_FOLDER/lib/hw/xilinx/cores/tcam_v1_1_0/ && make update && make`
 
@@ -40,16 +58,14 @@ Steps for initial setup:
 
     `$ cd $SUME_SDNET/sw/sume && make`
 
-    `$ cd $APPS_FOLDER && make`
-
-6. Build and load the SUME drivers:
+7. Build and load the SUME drivers:
 
 ```
     [root@nf-test109 ~]# cd $DRIVER_FOLDER
     [root@nf-test109 sume_riffa_v1_0_0]# make all
     [root@nf-test109 sume_riffa_v1_0_0]# make install
     [root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa
-    [root@nf-test109 sume_riffa_v1_0_0]# lsmod sume_riffa
+    [root@nf-test109 sume_riffa_v1_0_0]# lsmod | grep sume_riffa
 ```
 
 ---
@@ -112,25 +128,6 @@ Tips:
 
     `$ $SUME_SDNET/bin/make_new_p4_proj.py <P4_PROJECT_NAME>`
 
-* **Environment Setup:** It is recommended that users add the following lines to their ~/.bashrc file
-(adjusted to use your specific paths):
-
-```
-##### Vivado #####
-source /opt/Xilinx/Vivado/2016.4/settings64.sh
-
-#### P4-NetFPGA #####
-source ~/projects/P4-NetFPGA-live/tools/settings.sh
-
-#### SDNet ####
-export PATH=/opt/Xilinx/SDNet/2017.1/bin:$PATH
-source /opt/Xilinx/SDNet/2017.1/settings64.sh
-
-# point to Vivado license file and SDNet license file
-export XILINXD_LICENSE_FILE= ... 
-export LM_LICENSE_FILE= ... 
-```
-
 * Review the reference projects in `$SUME_SDNET/projects/` and go through the [tutorial assignments](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Tutorial-Assignments).
 
 * **Setting up Xilinx Licenses:** There are two types of Xilinx licenses, node locked and floating licenses.
@@ -138,18 +135,19 @@ export LM_LICENSE_FILE= ...
     * Node locked license: 
 
         1. Generate the node locked license from the Xilinx license generation web page. Make sure to use the hostname and HostID (i.e. MAC address) of the machine on which you wish to use the Xilinx tool.
-        2. Download the license onto your machine and add the path to it to your `XILINXD_LICENSE_FILE` and `LM_LICENSE_FILE` environment variables.
+        2. Download the license onto your machine and add the path to it to your `XILINXD_LICENSE_FILE` environment variable.
 
     * Floating license:
 
         1. Generate the floating license from the Xilinx license generation web page. Make sure to use the hostname and HostID (i.e. MAC address) of the machine that will serve as the license server.
         2. Download the Xilinx license management tools (at the bottom of [this page](https://www.xilinx.com/support/download.html)) onto the license server machine.
+            * Alternatively, if you plan to install SDNet on the machine you plan to use as the license server then you can just use the license tools bundled with the install and there is no need to download these separately.
         3. Unzip the tools. For Ubuntu 14.04 you may also need to install lsb: `$ sudo apt-get install lsb`
         4. Run the following command to start the license server utility `$ sudo /path/to/linux_flexlm_v11.13.1.3/lnx64.o/lmgrd -c /path/to/Xilinx.lic -l /path/to/Xilinx_licenses.log` (Where Xilinx_licenses.log is a just a log file for the license utility)
+            * Or if you are using the license tools bundled with the SDNet installation: `$ sudo /path/to/SDNet/2017.1/bin/unwrapped/lnx64.o/lmgrd -c /path/to/Xilinx.lic -l /path/to/Xilinx_licenses.log`
         5. This will start up the license utility on the default port 2100.
         6. Set the Xilinx license environment variables.
 
         ```
-        export XILINXD_LICENSE_FILE=[mailto:2100@<server_name>]"2100@<server_name>"
-        export LM_LICENSE_FILE=[mailto:2100@<server_name>]"2100@<server_name>"
+        export XILINXD_LICENSE_FILE=2100@<server_name>
         ```

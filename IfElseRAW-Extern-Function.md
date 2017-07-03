@@ -1,5 +1,5 @@
-[Home](https://github.com/NetFPGA/P4-NetFPGA-public/wiki)
-[Extern Funtion Library](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#p4-netfpga-extern-library)
+[Home](https://github.com/NetFPGA/P4-NetFPGA-public/wiki) || [Extern Funtion Library](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#p4-netfpga-extern-library)
+
 
 IfElseRAW Extern
 ================
