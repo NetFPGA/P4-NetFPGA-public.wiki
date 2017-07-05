@@ -6,6 +6,8 @@
 Getting Started Guide
 =====================
 
+If you have not already done so, you will need to fill out the [registration form](https://goo.gl/forms/h7RbYmKZL7H4EaUf1) in order to gain access to the P4->NetFPGA github repository.
+
 ---
 
 Steps for initial setup:
