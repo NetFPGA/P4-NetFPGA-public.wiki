@@ -22,17 +22,23 @@ Steps for initial setup:
         * `sudo apt-get install python-pip`
         * `sudo pip install ascii_graph`
 
-2. Install the Xilinx P4-SDNet tools.
+2. You will need to have the licenses listed below installed in the path of your `XILINXD_LICENSE_FILE` environment variable. If you do not already have them you can submit a request through the [Xilinx University Program](https://www.xilinx.com/support/university/donation-program.html) to obtain them for free if you are associated with a university. In the request specify that you would like to have all of the licenses necessary to use the P4->NetFPGA toolchain. You may optionally express your interest in purchasing a discounted NetFPGA SUME board as well in the same request.
 
-3. Clone the repository:
+    * Xilinx Vivado
+    * Xilinx P4-SDNet
+    * Xilinx 10G MAC
+
+3. Download and install the Xilinx P4-SDNet tools.
+
+4. Clone the repository:
 
     `$ git clone <repo-link>`
 
-4. Update environment variables:
+5. Update environment variables:
 
     * Edit `P4-NetFPGA/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
 
-5. Environment Setup: It is recommended that users add the following lines to their ~/.bashrc file
+6. Environment Setup: It is recommended that users add the following lines to their ~/.bashrc file
 (adjusted to use your specific paths). And run `$ source ~/.bashrc`
 
 ```
@@ -50,7 +56,7 @@ source /opt/Xilinx/SDNet/2017.1/settings64.sh
 export XILINXD_LICENSE_FILE= ... 
 ```
 
-6. Build the SUME hardware library cores and some software to access registers:
+7. Build the SUME hardware library cores and some software to access registers:
 
     `$ cd $SUME_FOLDER/lib/hw/xilinx/cores/tcam_v1_1_0/ && make update && make`
 
@@ -60,7 +66,7 @@ export XILINXD_LICENSE_FILE= ...
 
     `$ cd $SUME_SDNET/sw/sume && make`
 
-7. Build and load the SUME drivers:
+8. Build and load the SUME drivers:
 
 ```
     [root@nf-test109 ~]# cd $DRIVER_FOLDER
