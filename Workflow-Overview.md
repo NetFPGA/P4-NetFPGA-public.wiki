@@ -272,6 +272,10 @@ The tools generate an interactive command line environment that can be used to q
 Limitations
 -----------
 
+* The front-end P4 compiler in P4-SDNet v2017.1.1 has a bug that effects the types for extern functions in some cases. This causes the tcp_monitor tutorial assignment to fail compilation. The issue has been fixed for P4-SDNet v 2017.2.
+
+* `lpm` and `ternary` tables have only been lightly tested. Community support is solicited in developing projects and test cases for these table types.
+
 * Registers that are accessed from the control plane must be limited to 32-bits wide. As this is the width of the SUME control data bus.
 
 * All P4 designs must have at least one table or extern function with a control interface. This is because the HDL wrapper module currently assumes the SimpleSumeSwitch module will have an AXI-Lite control interface.
