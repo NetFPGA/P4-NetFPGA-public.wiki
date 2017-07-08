@@ -32,7 +32,7 @@ Steps for initial setup:
 
 4. Clone the repository:
 
-    `$ git clone <repo-link>`
+    `$ git clone https://github.com/NetFPGA/P4-NetFPGA-live.git P4-NetFPGA`
 
 5. Update environment variables:
 
