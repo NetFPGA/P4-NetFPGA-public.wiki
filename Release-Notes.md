@@ -15,5 +15,5 @@ v1.0.0
     * switch_calc
     * tcp_monitor
     * In-band Network Telemetry
-    * L2 Learning Switch
+    * Ethernet Learning Switch
  
