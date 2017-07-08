@@ -18,7 +18,8 @@ Usage
 2. Build the bitfile
 3. Load the bitfile + table entries
 4. Run the control-plane program:
-
-`$ cd $P4_PROJECT_DIR/sw/learning_sw/`
-`$ sudo bash`
-`# ./learn.py`
+    ```
+    $ cd $P4_PROJECT_DIR/sw/learning_sw/
+    $ sudo bash
+    # ./learn.py
+    ```
