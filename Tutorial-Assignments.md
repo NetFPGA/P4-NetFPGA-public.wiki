@@ -220,8 +220,8 @@ What to do:
 
 ---
 
-In-band Network Telemetry (INT)
--------------------------------
+Assignment 3: In-band Network Telemetry (INT)
+---------------------------------------------
 
 In this assignment you will write a P4 program to implement basic [INT](http://p4.org/p4/inband-network-telemetry/) support for the NetFPGA SUME platform. INT is quickly becoming one of the most popular applications for programmable data-planes, and it's all about gaining more visibility into your network. There are different ways of adding support for INT, but in this tutorial we will roughly base our implementation on the [current INT specification](http://p4.org/wp-content/uploads/fixed/INT/INT-current-spec.pdf). 
 
