@@ -22,7 +22,7 @@ Steps for initial setup:
         * `sudo apt-get install python-pip`
         * `sudo pip install ascii_graph`
 
-2. You will need to have the licenses listed below installed in the path of your `XILINXD_LICENSE_FILE` environment variable. If you do not already have them you can submit a request through the [Xilinx University Program](https://www.xilinx.com/support/university/donation-program.html) to obtain them for free if you are associated with a university. In the request specify that you would like to have all of the licenses necessary to use the P4->NetFPGA toolchain. You may optionally express your interest in purchasing a discounted NetFPGA SUME board as well in the same request.
+2. You will need to have the licenses listed below installed in the path of your `XILINXD_LICENSE_FILE` environment variable. If you do not already have them you can submit a request through the [Xilinx University Program](https://www.xilinx.com/support/university/donation-program.html) to obtain them for free if you are associated with a university. In the request specify that you would like to have all of the licenses and tools necessary to use the P4->NetFPGA toolchain. You may optionally express your interest in purchasing a discounted NetFPGA SUME board as well in the same request.
 
     * Xilinx Vivado
     * Xilinx P4-SDNet
