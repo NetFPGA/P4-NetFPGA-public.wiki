@@ -179,6 +179,8 @@ Table Type  | Command
 
 The commands listed above are currently the only ones supported by the commands.txt file.
 
+**NOTE:** when working with `lpm` tables the SDNet compiler will generate a bash script (i.e. `create_ip_forward.bash`) which must be run before launching the SDNet simulation.
+
 ---
 
 Testing P4 Programs
