@@ -28,11 +28,17 @@ Steps for initial setup:
     * Xilinx P4-SDNet
     * Xilinx 10G MAC
 
-3. Download and install the Xilinx P4-SDNet tools.
+3. Download and install Xilinx P4-SDNet v2017.1.1 or later.
 
 4. Clone the repository:
 
     `$ git clone https://github.com/NetFPGA/P4-NetFPGA-live.git P4-NetFPGA`
+
+    We recommended that you keep your repository updated with the latest changes from P4-NetFPGA-live. Although, if you would like to checkout a stable version see the [release notes](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Release-Notes) and checkout a particular tag:
+    ```
+    $ git pull --tags
+    $ git checkout v1.0.0
+    ```
 
 5. Update environment variables:
 
