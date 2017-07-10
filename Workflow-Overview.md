@@ -48,7 +48,7 @@ The SimpleSumeSwitch is the P4 architecture that is currently defined for the Ne
     * `dst_port` - should be set by the user's P4 program to indicate which port or ports (if any) the packet should be sent out of. For example, to send a packet out of ports nf0 and nf2 this field should be set to 0b00010001.
     * `drop` - if the least significant bit of this field is set to 1 then the packet will be dropped.
     * `send_dig_to_cpu` - if the least significant bit of this field is set to 1 the digest data will be sent over DMA to the CPU.
-    * `_q_size` - the size of each output queue, measured in terms of 32-byte words (rounded up).
+    * `_q_size` - the size of each output queue, measured in terms of 32-byte words (rounded up). This is the size of the output queues when the packet *starts* being processed by the P4 program.
 
 * **digest_data:** the format of this bus is defined by the P4 programmer. The only constraint is that it *must* be defined to be 80 bits wide. For example, to implement an L2 learning switch the digest_data bus could be configured as follows:
 
