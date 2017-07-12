@@ -68,9 +68,9 @@ export XILINXD_LICENSE_FILE= ...
 
     `$ cd $SUME_FOLDER/lib/hw/xilinx/cores/cam_v1_1_0/ && make update && make`
 
-    `$ cd $SUME_FOLDER && make`
-
     `$ cd $SUME_SDNET/sw/sume && make`
+
+    `$ cd $SUME_FOLDER && make`
 
 8. Build and load the SUME drivers:
 
