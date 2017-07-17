@@ -223,6 +223,8 @@ Name          | Description
 
 **IMPORTANT:** each stateful atom (i.e. register) can only be accessed *one* time in the P4 code. Multiple calls to the extern function will generate multiple instances of the atom and you will likely get unexpected results.
 
+**NOTE:** Vivado limits the size of registers to 1 million entries. So the index width of these stateful atoms must be less than 20 bits.
+
 **Stateless Extern Functions**
 
 Name            | Description   
