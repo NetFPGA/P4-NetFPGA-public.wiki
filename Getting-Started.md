@@ -28,7 +28,7 @@ Steps for initial setup:
     * Xilinx P4-SDNet
     * Xilinx 10G MAC
 
-3. Download and install Xilinx P4-SDNet v2017.1.1 or later.
+3. Download and install Xilinx P4-SDNet v2017.1.1 or later from [here](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download). 
 
 4. Clone the repository:
 
