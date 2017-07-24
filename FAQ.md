@@ -30,7 +30,7 @@ OSError: libsumereg.so: cannot open shared object file: No such file or director
 
 Question 2
 ----------
-How can I check if my design "meets timing"? 
+How can I check if my design meets the timing requirements?
 
 **A:** This is one of those details in FPGA design that is largely quoted as one of the most difficult problems to solve. There are lots of great online references that explain what it means to make a design "meet timing". [Here](https://embeddedmicro.com/tutorials/mojo/timing) is a great place to start. You can check if your design meets timing after you have run "place and route" or implementation. Generating the bitstream consists of running synthesis then implementation then bitstream generation. So after you've run `$ make` in $NF_DESIGN_DIR open up the Vivado project and check if there are any "Failed Routes":
 
