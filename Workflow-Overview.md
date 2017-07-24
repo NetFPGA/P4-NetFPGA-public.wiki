@@ -128,9 +128,9 @@ Workflow Steps
 
     `$ cd $NF_DESIGN_DIR && make`
 
-11. Check to make sure the design meets the timing requirements. See this FAQ to see how to do this.
+11. Check to make sure the design meets the timing requirements. See [this FAQ](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/FAQ#question-2) to see how to do this.
 
-11. Program the FPGA. Copy the bitstream file and `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
+12. Program the FPGA. Copy the bitstream file and `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
 
     `$ cd $NF_DESIGN_DIR/bitfiles`
 
@@ -144,7 +144,7 @@ Workflow Steps
 
     Note: Make sure that the configuration writes all succeed. If this is the first time programming the FPGA since the machine was last powered off it may need to be rebooted.
 
-12. Test the design on real hardware! Go to the `$ P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. 
+13. Test the design on real hardware! Go to the `$ P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. 
 
 ---
 
