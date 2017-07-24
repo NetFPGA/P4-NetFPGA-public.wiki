@@ -128,6 +128,8 @@ Workflow Steps
 
     `$ cd $NF_DESIGN_DIR && make`
 
+11. Check to make sure the design meets the timing requirements. See this FAQ to see how to do this.
+
 11. Program the FPGA. Copy the bitstream file and `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
 
     `$ cd $NF_DESIGN_DIR/bitfiles`
