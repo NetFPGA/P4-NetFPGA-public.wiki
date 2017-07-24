@@ -122,12 +122,13 @@ To complete this assignment you will need to do the following:
 
     Also run the `sim_switch_ctrlWrites` simulation, which demonstrates how to read/write registers in the SUME simulations. Remember to run `make` in this test directory as well.
 
-
 10. Compile the bitstream:
 
     `$ cd $NF_DESIGN_DIR && make`
 
-11. Copy the bitstream file and `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
+11. Check that the design meets the timing requirements. See [this FAQ](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/FAQ#question-2) for information about how to do this.
+
+12. Copy the bitstream file and `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
 
     `$ cd $NF_DESIGN_DIR/bitfiles`
 
@@ -135,9 +136,9 @@ To complete this assignment you will need to do the following:
 
     `$ cp $P4_PROJECT_DIR/testdata/config_writes.sh ./`
 
-12. Move to hardware test machine and program FPGA.
+13. Move to hardware test machine and program FPGA.
 
-    On compute instance:
+    On compute instance (ignore if not using Google Compute Instance):
 
     `$ scp $NF_DESIGN_DIR/bitfiles/${P4_PROJECT_NAME}.bit p4user@<machine_name>.stanford.edu:$NF_DESIGN_DIR/bitfiles/`
 
@@ -155,13 +156,13 @@ To complete this assignment you will need to do the following:
 
     Note: Make sure that the configuration writes all succeed. If this is the first time programming the FPGA since the machine was last powered off it may need to be rebooted.
 
-13. Test the design on real hardware! Go to the `$P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. 
+14. Test the design on real hardware! Go to the `$P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. 
 
     Go to the `$P4_PROJECT_DIR/sw/hw_test_tool` directory and run `$ sudo bash` then run the `switch_calc_tester.py` script. This will initiate a command line tool that you can use to submit packets to the switch and view its response. Type `help run_test` to see how to use the command.
 
     Try adding two numbers `testing> run_test 2 + 3` and seeing what you get. Also try doing things like setting one of the `const` register entries from the command line then submitting an `ADD_REG` packet. Or submit a `SET_REG` packet and read the value from the command line. Or add a new entry into the `lookup_table` and submit a `LOOKUP` packet to get the result.
 
-14. If the switch appears to be working congratulations! You've finished the assignment!
+15. If the switch appears to be working congratulations! You've finished the assignment!
 
 Hints:
 ------
