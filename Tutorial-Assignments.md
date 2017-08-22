@@ -16,8 +16,6 @@ In this Lab session you will have the opportunity to complete the following thre
 
 ---
 
-<!---
-
 Development Process
 -------------------
 
@@ -36,8 +34,6 @@ To complete these assignments you will need to flush out the remainder of the pr
     Then open your VNC client and connect to `localhost:1` using the password provided by the instructors.
 
 ---
-
--->
 
 Assignment 1: Switch Calculator
 -------------------------------
