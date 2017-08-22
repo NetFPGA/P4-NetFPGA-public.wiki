@@ -3,8 +3,8 @@
 
 ---
 
-P4 Developer Day Tutorial Assignments
-=====================================
+P4->NetFPGA SIGCOMM Tutorial Assignments
+========================================
 
 In this Lab session you will have the opportunity to complete the following three projects:
 
@@ -80,7 +80,7 @@ To complete this assignment you will need to do the following:
 
 2. **Complete switch_calc.p4** - a skeleton P4 program has been provided for you in `$P4_PROJECT_DIR/src/switch_calc.p4`. `TopParser` and `TopDeparser` are already complete. `TopPipe` (i.e. the match-action pipeline) has all of the necessary tables and actions defined. Your job is to fill in the control flow to implement the switch_calc program. Note that the commands.txt file in the same directory fills the entries in the `lookup_table`.
 
-3. **Review gen_testdata.py** - this is the python script that generates the test data (i.e. applied/expected packets and metadata) to be used in the simulations that verify functionality. 
+3. **Review gen_testdata.py** - this is the python script that generates the test data (i.e. applied/expected packets and metadata) to be used in the simulations that verify functionality. The file in located in `$P4_PROJECT_DIR/testdata/`.
 
 4. Run the P4-SDNet compiler to generate the resulting HDL and an initial simulation framework: 
 
