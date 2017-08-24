@@ -168,8 +168,7 @@ Hints:
     * You will need to use one of the register atom externs available in the P4->NetFPGA library. In this case, we have already instantiated the `const_reg_rw` atom for you, but you will need to use it in the control flow. These registers can only be accessed **one** time in the P4 code.
 
 * Debugging tools:
-    * While running the SDNet simulations, if you find that you have an error in the tuple (metadata) you can use the `$ $P4_PROJECT_DIR/testdata/sss_sdnet_tuples.py --parse <hex_tuple_data> <type>` command to see the metadata values (`<type>` may be either `sume` or `digest`).
-    * Use python scapy's `rdpcap()`, `Packet.show()`, and `hexdump()` commands to debug an error in the packet. Or alternatively, just go ahead and run the SUME simulation which will generate a file of logged and expected packets in `$NF_DESIGN_DIR/test`. Then use the `$ $SUME_SDNET/bin/nf_sim_compare_axi_logs.py --log <logged_file> --expect <expected_file>` to determine where the error is.
+    * See [here](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#debugging-p4-programs) for debugging tips.
 
 ---
 
