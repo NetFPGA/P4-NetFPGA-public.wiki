@@ -208,6 +208,81 @@ The `${NF_DESIGN_DIR}/test/sim_switch_default/run.py` script runs a SUME simulat
 
 ---
 
+Debugging P4 Programs
+---------------------
+
+If you do enough P4 development, chances are you will need to do debugging at some point. This section is meant to provide you with some debugging tips. 
+
+SDNet produces two implementations of your P4 program: an HDL implementation and a C++ model. In order to compare the output of the C++ model to the output of the HDL implementation do the following:
+
+`$ cd $P4_PROJECT_DIR && make_cpp_test`
+
+`$ cd nf_sume_sdnet_ip/SimpleSumeSwitch/`
+
+`$ ./vivado_sim.bash`
+
+This is useful for testing the functionality of the SDNet compiler because the output of the C++ model should always match the output of the HDL implementation. So if running the simulation above fails this could indicate an issue with the SDNet compiler, but it could also indicate another issue. For example, maybe you are trying to add more entries than your table can accommodate? To fix this you would need to increase the size of your table in your P4 program. Or perhaps the C++ model of any extern functions your are using are implemented incorrectly?
+
+Another reason the SDNet C++ model is useful is because it produces a PCAP file of the processed packets, `Packet_expect.pcap`. To produce the C++ model output PCAP file do the following:
+
+`$ cd $P4_PROJECT_DIR && make`
+
+`$ cd nf_sume_sdnet_ip/SimpleSumeSwitch/SimpleSumeSwitch.TB/`
+
+`$ ./compile`
+
+`$ ./SimpleSumeSwitch`
+
+The resulting PCAP file is called `Packet_expect.pcap` and can be compared to the `dst.pcap` file produced by your `gen_testdata.py` script. Running The C++ model produces very verbose output that describes how the packets are processed. For example, you can see how metadata fields are modified throughout the design as well as whether of not there are hits or misses in the tables your defined.
+
+Once you are sure that the `Packet_expect.pcap` file matches the `dst.pcap` file you can run the SDNet simulation comparing the HDL implementation output to the packets in `dst.pcap` and the expected metadata in `Tuple_expect.txt`:
+
+`$ cd $P4_PROJECT_DIR && make`
+
+`$ cd nf_sume_sdnet_ip/SimpleSumeSwitch/`
+
+`$ ./vivado_sim.bash`
+
+If running this simulation results in a metadata error (i.e. a mismatch between expected and actual tuples) you can easily check which fields do not match:
+
+```
+$ ./vivado_sim.bash
+...
+expected < tuple_out_sume_metadata > = < 00000000000000000000000100040041 >
+actual   < tuple_out_sume_metadata > = < 00000000000000000000000100040040 >
+...
+
+$ $P4_PROJECT_DIR/testdata/sss_sdnet_tuples.py --parse 00000000000000000000000100040041 sume
+Parsed Tuple:
+-----------------------
+dma_q_size  =  0
+nf3_q_size  =  0
+nf2_q_size  =  0
+nf1_q_size  =  0
+nf0_q_size  =  0
+send_dig_to_cpu  =  0
+drop  =  1
+dst_port  = 00000000
+src_port  = 00000100
+pkt_len  =  65
+```
+
+**What to do if SDNet simulation passes but SUME simulation fails?**
+
+If you run into this issue I would suggest checking a few things:
+
+* Make sure that you have run:
+    * `$ cd $P4_PROJECT_DIR && make config_writes`
+    * `$ cd $NF_DESIGN_DIR/test/sim_major_minor && make`
+    * `$ cd $P4_PROJECT_DIR && make install_sdnet`
+* Note that the order in which packets are received matters. If the packets in your `nf_*_expected.pcap` files contain packets that in a different order than the actual received packets this will result in a failed simulation.
+* Run SUME simulation for longer - This may be the problem if you see all of the expected packets have not arrived.
+* Make sure all configuration writes have completed before applying the test packets.
+* To check the actual and expected packets for the SUME simulation check `$NF_DESIGN_DIR/test/nf_*_expected.axi` and `$NF_DESIGN_DIR/test/nf_*_logged.axi`.
+* Add signals to simulation waveform by adding to bottom of `$NF_DESIGN_DIR/hw/tcl/simple_sume_switch_sim.tcl`and running the SUME simulation with the `--gui` option.
+
+---
+
 P4->NetFPGA Extern Library
 -------------------------
 
