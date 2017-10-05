@@ -30,7 +30,7 @@ Steps for initial setup:
 
 3. Obtain NetFPGA SUME board. Academic users may submit a request to purchase the SUME board at a discounted price by filling out [this request form](https://netfpga.wufoo.com/forms/netfpga-special-pricing-request/). Other users can purchase the SUME board through the [Digilent website](http://store.digilentinc.com/netfpga-sume-virtex-7-fpga-development-board/).
 
-3. Download and install Xilinx P4-SDNet v2017.1.1 or later from [here](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download). 
+3. Download and install Xilinx P4-SDNet v2017.1.1. [Here is the SDNet download page.](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download). Unfortunately, SDNet v2017.2 is not compatible with the P4->NetFPGA tools. At present, the best solution is to use SDNet v2017.1.1 and checkout P4-NetFPGA-live release v1.1.0. The latest commits on the master branch make P4-NetFPGA-live compatible with SDNet v2018.1, which will likely be released at the beginning of 2018.
 
 4. Clone the repository:
 
@@ -39,7 +39,7 @@ Steps for initial setup:
     We recommended that you keep your repository updated with the latest changes from P4-NetFPGA-live. Although, if you would like to checkout a stable version see the [release notes](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Release-Notes) and checkout a particular tag:
     ```
     $ git pull --tags
-    $ git checkout v1.0.0
+    $ git checkout v1.1.0
     ```
 
 5. Update environment variables:
