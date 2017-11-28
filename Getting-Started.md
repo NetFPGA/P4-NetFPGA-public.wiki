@@ -30,9 +30,9 @@ Steps for initial setup:
 
 3. Obtain NetFPGA SUME board. Academic users may submit a request to purchase the SUME board at a discounted price by filling out [this request form](https://netfpga.wufoo.com/forms/netfpga-special-pricing-request/). Other users can purchase the SUME board through the [Digilent website](http://store.digilentinc.com/netfpga-sume-virtex-7-fpga-development-board/).
 
-3. Download and install Xilinx P4-SDNet v2017.3. [Here is the SDNet download page](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download).
+4. Download and install Xilinx P4-SDNet v2017.3. [Here is the SDNet download page](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download).
 
-4. Clone the repository:
+5. Clone the repository:
 
     `$ git clone https://github.com/NetFPGA/P4-NetFPGA-live.git P4-NetFPGA`
 
@@ -42,11 +42,11 @@ Steps for initial setup:
     $ git checkout v1.1.0
     ```
 
-5. Update environment variables:
+6. Update environment variables:
 
     * Edit `P4-NetFPGA/tools/settings.sh`. Update `SUME_FOLDER` to point to the installation location of the repo. Update `P4_PROJECT_NAME` to the name of the project you wish to work on.
 
-6. Environment Setup: It is recommended that users add the following lines to their ~/.bashrc file
+7. Environment Setup: It is recommended that users add the following lines to their ~/.bashrc file
 (adjusted to use your specific paths). And run `$ source ~/.bashrc`
 
 ```
@@ -64,7 +64,7 @@ source /opt/Xilinx/SDNet/2017.1/settings64.sh
 export XILINXD_LICENSE_FILE= ... 
 ```
 
-7. Build the SUME hardware library cores and some software to access registers:
+8. Build the SUME hardware library cores and some software to access registers:
 
     `$ cd $SUME_FOLDER/lib/hw/xilinx/cores/tcam_v1_1_0/ && make update && make`
 
@@ -74,7 +74,7 @@ export XILINXD_LICENSE_FILE= ...
 
     `$ cd $SUME_FOLDER && make`
 
-8. Build and load the SUME drivers:
+9. Build and load the SUME drivers:
 
 ```
     [root@nf-test109 ~]# cd $DRIVER_FOLDER
