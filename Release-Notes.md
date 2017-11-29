@@ -17,3 +17,8 @@ v1.0.0
     * In-band Network Telemetry
     * Ethernet Learning Switch
  
+v1.1.0
+------
+
+* This is the latest stable commit that is compatible with SDNet v2017.1.1. All commits later than this must use SDNet v2017.3 or later.
+
