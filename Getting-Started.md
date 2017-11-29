@@ -57,8 +57,8 @@ source /opt/Xilinx/Vivado/2016.4/settings64.sh
 source ~/projects/P4-NetFPGA-live/tools/settings.sh
 
 #### SDNet ####
-export PATH=/opt/Xilinx/SDNet/2017.1/bin:$PATH
-source /opt/Xilinx/SDNet/2017.1/settings64.sh
+export PATH=/opt/Xilinx/SDNet/2017.3/bin:$PATH
+source /opt/Xilinx/SDNet/2017.3/settings64.sh
 
 # point to Vivado license file and SDNet license file
 export XILINXD_LICENSE_FILE= ... 
