@@ -20,5 +20,10 @@ v1.0.0
 v1.1.0
 ------
 
-* This is the latest stable commit that is compatible with SDNet v2017.1.1. All commits later than this must use SDNet v2017.3 or later.
+* This commit is compatible with SDNet v2017.1.1 and Vivado 2016.4
+
+v1.2.0
+------
+
+* This commit is compatible with SDNet 2017.4 and Vivado 2016.4
 
