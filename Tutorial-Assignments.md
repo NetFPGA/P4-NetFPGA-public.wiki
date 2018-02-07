@@ -16,14 +16,13 @@ In this Lab session you will have the opportunity to complete the following thre
 
 ---
 
-<!---
-
 Set Up
 ------
 
-The
+These tutorial assignments require a machine equipped with both a SUME board and a dual port 10G NIC connected as shown below.
+
 ```
-10G NIC        SUME
+10G NIC           SUME
 ------          ---------
      |          |
 eth1 --<======>-- nf0
@@ -36,6 +35,8 @@ eth2 --<======>-- nf1
                 |
                 ---------
 ```
+
+<!---
 
 ---
 
