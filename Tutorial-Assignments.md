@@ -18,6 +18,27 @@ In this Lab session you will have the opportunity to complete the following thre
 
 <!---
 
+Set Up
+------
+
+The
+```
+10G NIC        SUME
+------          ---------
+     |          |
+eth1 --<======>-- nf0
+     |          |
+eth2 --<======>-- nf1
+     |          |
+------         -- nf2
+                |
+               -- nf3
+                |
+                ---------
+```
+
+---
+
 Development Process
 -------------------
 
