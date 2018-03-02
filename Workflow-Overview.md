@@ -234,7 +234,7 @@ Another reason the SDNet C++ model is useful is because it produces a PCAP file 
 
 `$ ./SimpleSumeSwitch`
 
-The resulting PCAP file is called `Packet_expect.pcap` and can be compared to the `dst.pcap` file produced by your `gen_testdata.py` script. Running The C++ model produces very verbose output that describes how the packets are processed. For example, you can see how metadata fields are modified throughout the design as well as whether of not there are hits or misses in the tables your defined.
+The resulting PCAP file is called `Packet_expect.pcap` and can be compared to the `dst.pcap` file produced by your `gen_testdata.py` script. Running The C++ model produces very verbose output that describes how the packets are processed. For example, you can see how metadata fields are modified throughout the design as well as whether of not there are hits or misses in the tables you've defined.
 
 Once you are sure that the `Packet_expect.pcap` file matches the `dst.pcap` file you can run the SDNet simulation comparing the HDL implementation output to the packets in `dst.pcap` and the expected metadata in `Tuple_expect.txt`:
 
@@ -274,7 +274,7 @@ If you run into this issue I would suggest checking a few things:
 
 * Make sure that you have run:
     * `$ cd $P4_PROJECT_DIR && make config_writes`
-    * `$ cd $NF_DESIGN_DIR/test/sim_major_minor && make`
+    * `$ cd $NF_DESIGN_DIR/test/sim_<major>_<minor> && make`
     * `$ cd $P4_PROJECT_DIR && make install_sdnet`
 * Note that the order in which packets are received matters. If the packets in your `nf_*_expected.pcap` files contain packets that in a different order than the actual received packets this will result in a failed simulation.
 * Run SUME simulation for longer - This may be the problem if you see all of the expected packets have not arrived.
