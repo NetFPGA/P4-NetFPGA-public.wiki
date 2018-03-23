@@ -3,8 +3,8 @@
 
 ---
 
-P4->NetFPGA SIGCOMM Tutorial Assignments
-========================================
+P4->NetFPGA Tutorial Assignments
+================================
 
 In this Lab session you will have the opportunity to complete the following three projects:
 
