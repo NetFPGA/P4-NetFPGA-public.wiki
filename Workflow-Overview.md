@@ -44,7 +44,7 @@ The SimpleSumeSwitch is the P4 architecture that is currently defined for the Ne
     }
     ```    
 
-    * `pkt_len` - the size of the packet (not including the Ethernet preamble of FCS) in bytes.
+    * `pkt_len` - the size of the packet (not including the Ethernet preamble or FCS) in bytes.
     * `src_port` - the port on which the packet arrived. For example, if the packet arrived on port nf1 this field would be set to 0b00000100.
     * `dst_port` - should be set by the user's P4 program to indicate which port or ports (if any) the packet should be sent out of. For example, to send a packet out of ports nf0 and nf2 this field should be set to 0b00010001.
     * `drop` - if the least significant bit of this field is set to 1 then the packet will be dropped.
