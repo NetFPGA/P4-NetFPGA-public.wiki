@@ -1,0 +1,1 @@
+This page describes the SimpleSumeSwitch architecture for releases 1.2.1 and earlier.
