@@ -23,7 +23,7 @@ This page describes the following aspects of the P4->NetFPGA workflow:
 SimpleSumeSwitch Architecture
 -----------------------------
 
-The SimpleSumeSwitch is the P4 architecture that is currently defined for the NetFPGA SUME. See [here](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/SimpleSumeSwitch-Architecture-(v1.2.1-and-Earlier)) for a description of the SimpleSumeSwitch architecture for releases 1.2.1 and earlier. The architecture definition can be found in `/opt/Xilinx/SDNet/<version_number>/data/p4include/sume_switch.p4` or wherever you have installed Xilinx SDNet. The architecture consists of a single parser, single match-action pipeline, and single deparser. As shown below:
+The SimpleSumeSwitch is the P4 architecture that is currently defined for the NetFPGA SUME. See [here](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/SimpleSumeSwitch-Architecture-(v1.2.1-and-Earlier)) for a description of the SimpleSumeSwitch architecture for releases 1.2.1 and earlier. See the [release notes](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Release-Notes#v130) for a description of the key changes made to the architecture. The architecture definition can be found in `/opt/Xilinx/SDNet/<version_number>/data/p4include/sume_switch.p4` or wherever you have installed Xilinx SDNet. The architecture consists of a single parser, single match-action pipeline, and single deparser. As shown below:
 
 ![SimpleSumeSwitch_arch](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/SimpleSumeSwitch_arch.png)
 
