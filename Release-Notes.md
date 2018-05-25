@@ -49,3 +49,8 @@ v1.3.0
     5. Had to increase the width of the TUSER bus connecting the `nf_sume_sdnet` module and the `sss_output_queues` module in order to accomodate for the larger `digest_data`.
 
 * Users will need to either: (1) `$ cd $SUME_FOLDER/lib/hw/contrib/cores/sss_output_queues_v2_0_0/ && make` or (2) `$ cd $SUME_FOLDER && make` in order for things to work properly.
+
+v1.3.1
+------
+
+* Updated the SimpleSumeSwitch architecture to only prepend the `digest_data` to the packet upon forwarding to SW if the `send_dig_to_cpu` bit is set.
