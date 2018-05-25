@@ -57,7 +57,7 @@ The format of the dst_port and src_port fields is as follows:
    * `send_dig_to_cpu` - set the least significant bit of this field to send the `digest_data` to the CPU. If this bit is set and a packet is to be forwarded to the CPU then the `digest_data` will be prepended to the packet. Otherwise, only the `digest_data` will be sent over DMA.
    * `_q_size` - the size of each output queue, measured in terms of 32-byte words (rounded up). This is the size of the output queues when the packet *starts* being processed by the P4 program.
     
-* **digest_data:** the format of this bus is defined by the P4 programmer. The only constraint is that it *must* be defined to be 256 bits wide. This data will be prepended to the packet when it is sent over DMA to the CPU.
+* **digest_data:** the format of this bus is defined by the P4 programmer. The only constraint is that it *must* be defined to be 256 bits wide. This data can optionally be prepended to the packet when it is sent over DMA to the CPU by setting the `send_dig_to_cpu` bit.
 
 * **user_metadata:** the format of this bus is also defined by the P4 programmer. It can be used to pass additional information between the parser, the M/A pipeline, and the deparser.
 
