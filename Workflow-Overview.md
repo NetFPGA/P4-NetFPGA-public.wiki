@@ -54,7 +54,7 @@ The format of the dst_port and src_port fields is as follows:
    * `src_port` - the port on which the packet arrived. For example, if the packet arrived on port nf1 this field would be set to 0b00000100.
    * `dst_port` - should be set by the user's P4 program to indicate which port or ports (if any) the packet should be sent out of. For example, to send a copy the packet out of both ports nf0 and nf2 this field should be set to 0b00010001.
    * `drop` - this field is now deprecated and will be remove in a future version. To drop a packet set `dst_port` = 0.
-   * `send_dig_to_cpu` - The `digest_data` will always be prepended to the packet whenever it is forwarded over DMA to the CPU. However, if the P4 programmer *only* wants to send only the `digest_data` to the CPU and not the entire packet they should set the least significant bit of this field and ensure that all CPU port bits of the `dst_port` field are set to 0.
+   * `send_dig_to_cpu` - set the least significant bit of this field to send the `digest_data` to the CPU. If this bit is set and a packet is to be forwarded to the CPU then the `digest_data` will be prepended to the packet. Otherwise, only the `digest_data` will be sent over DMA.
    * `_q_size` - the size of each output queue, measured in terms of 32-byte words (rounded up). This is the size of the output queues when the packet *starts* being processed by the P4 program.
     
 * **digest_data:** the format of this bus is defined by the P4 programmer. The only constraint is that it *must* be defined to be 256 bits wide. This data will be prepended to the packet when it is sent over DMA to the CPU.
