@@ -4,8 +4,8 @@ The NetFPGA project is only as good as its community is, and contributing code t
 
 You can contribute to the repository in many ways, including (but not limited to):
 * P4->NetFPGA Projects
-* IP cores (modules)
 * Extern Implementations
+* IP cores (modules)
 * Applications
 * Drivers
 * Scripts
@@ -96,7 +96,7 @@ ____
        
   E-mail		: email_address     
         
-  NetFPGA-SUME release compatibility	: release_x.y.z    
+  P4-NetFPGA release compatibility	: release_x.y.z    
        
   Vivado Version        : Vivado xxxx.xx
       
