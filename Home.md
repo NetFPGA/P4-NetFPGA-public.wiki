@@ -10,6 +10,7 @@ Documentation
 * [Tutorial Assignments](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Tutorial-Assignments)
 * [FAQ](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/FAQ)
 * [Release Notes](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Release-Notes)
+* [Contributing Code](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Contributing-Code)
 
 Projects
 --------
