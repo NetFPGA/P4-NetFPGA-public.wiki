@@ -31,8 +31,6 @@ At this stage, bitfiles can not be part of the repository. We are happy to host 
 
 If this is the first time that you are contributing to NetFPGA you will need to sign the [Contributor License Agreement](http://netfpga-cic.org/).
 
-Once you have signed the _"Contributor License Agreement"_, you will be able to access the [Development repository](https://github.com/NetFPGA/NetFPGA-SUME-dev).
-
 For more details regarding the  _"Contributor License Agreement"_ refer to [the license wiki page](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/License). Please send the signed form to the email address noted within the contributor agreement.
 
 A contributor agreement needs to be signed only once.
