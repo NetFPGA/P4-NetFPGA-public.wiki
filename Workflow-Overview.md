@@ -296,6 +296,7 @@ Name          | Description
 [PRAW][]      | Either perform RAW or don't perform RAW based on predicate
 [ifElseRAW][] | Two RAWs, one each for when a predicate is true or false
 [Sub][]       | IfElseRAW with stateful subtraction capability
+[Bloom][]     | Bloom filter
 
 **IMPORTANT:** each stateful atom (i.e. register) can only be accessed *one* time in the P4 code. Multiple calls to the extern function will generate multiple instances of the atom and you will likely get unexpected results.
 
@@ -317,6 +318,7 @@ Name            | Description
 [IP Checksum]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/IP-Checksum-Extern-Function
 [LRC]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/LRC-Extern-Function
 [timestamp]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Timestamp-Extern-Function
+[Bloom]: https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Bloom-filter-Extern
 
 **Adding new extern functions:**
 
