@@ -214,7 +214,7 @@ If you do enough P4 development, chances are you will need to do debugging at so
 
 SDNet produces two implementations of your P4 program: an HDL implementation and a C++ model. In order to compare the output of the C++ model to the output of the HDL implementation do the following:
 
-`$ cd $P4_PROJECT_DIR && make_cpp_test`
+`$ cd $P4_PROJECT_DIR && make cpp_test`
 
 `$ cd nf_sume_sdnet_ip/SimpleSumeSwitch/`
 
