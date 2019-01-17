@@ -143,7 +143,7 @@ Workflow Steps
 
     Note: Make sure that the configuration writes all succeed. If this is the first time programming the FPGA since the machine was last powered off it may need to be rebooted.
 
-13. Test the design on real hardware! Go to the `$ P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. 
+13. Test the design on real hardware! Go to the `$ P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. The [tutorial assignments](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Tutorial-Assignments) include hardware testing tools located at `$P4_PROJECT_DIR/sw/hw_test_tool`. Refer to the tutorials page for a description of usage.
 
 ---
 
