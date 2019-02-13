@@ -15,7 +15,7 @@ Steps for initial setup:
 
 1. Go to the [NetFPGA SUME System Setup](https://github.com/NetFPGA/NetFPGA-SUME-public/wiki/Reference-Operating-System-Setup-Guide) wiki page and follow the instructions. Make sure to install all of the required dependencies. 
 
-    * **Important**: This project uses **Vivado 2016.4**. You will likely run into issues if you do not use this version of Vivado. Also, make sure to check the box indicating that you would like to install the SDK when installing Vivado.
+    * **Important**: This project uses **Vivado 2018.2**. You will likely run into issues if you do not use this version of Vivado. Also, make sure to check the box indicating that you would like to install the SDK when installing Vivado.
 
     * Additional Dependencies (used in a couple of tests):
         * `sudo apt-get install python-matplotlib`
@@ -30,7 +30,7 @@ Steps for initial setup:
 
 3. Obtain NetFPGA SUME board. Academic users may submit a request to purchase the SUME board at a discounted price by filling out [this request form](https://netfpga.wufoo.com/forms/netfpga-special-pricing-request/). Other users can purchase the SUME board through the [Digilent website](http://store.digilentinc.com/netfpga-sume-virtex-7-fpga-development-board/).
 
-4. Download and install Xilinx P4-SDNet v2017.4. [Here is the SDNet download page](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download).
+4. Download and install Xilinx P4-SDNet v2018.2. [Here is the SDNet download page](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download).
 
 5. Clone the repository:
 
@@ -51,17 +51,21 @@ Steps for initial setup:
 
 ```
 ##### Vivado #####
-source /opt/Xilinx/Vivado/2016.4/settings64.sh
+source /opt/Xilinx/Vivado/2018.2/settings64.sh
 
 #### P4-NetFPGA #####
 source ~/projects/P4-NetFPGA-live/tools/settings.sh
 
 #### SDNet ####
-export PATH=/opt/Xilinx/SDNet/2017.3/bin:$PATH
-source /opt/Xilinx/SDNet/2017.3/settings64.sh
+export PATH=/opt/Xilinx/SDNet/2018.2/bin:$PATH
+source /opt/Xilinx/SDNet/2018.2/settings64.sh
 
 # point to Vivado license file and SDNet license file
-export XILINXD_LICENSE_FILE= ... 
+export XILINXD_LICENSE_FILE= ...
+
+# set DISPLAY env variable so that xsct works properly from cmdline
+export DISPLAY=dummy
+
 ```
 
 8. Build the SUME hardware library cores and some software to access registers:
