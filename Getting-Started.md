@@ -30,7 +30,7 @@ Steps for initial setup:
 
 3. Obtain NetFPGA SUME board. Academic users may submit a request to purchase the SUME board at a discounted price by filling out [this request form](https://netfpga.wufoo.com/forms/netfpga-special-pricing-request/). Other users can purchase the SUME board through the [Digilent website](http://store.digilentinc.com/netfpga-sume-virtex-7-fpga-development-board/).
 
-4. Download and install Xilinx P4-SDNet v2018.2. [Here is the SDNet download page](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download).
+4. Download and install Xilinx SDNet v2018.2. [Here is the SDNet download page](https://www.xilinx.com/products/design-tools/software-zone/sdnet.html#download).
 
 5. Clone the repository:
 
