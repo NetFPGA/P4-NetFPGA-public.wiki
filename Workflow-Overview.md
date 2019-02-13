@@ -129,11 +129,11 @@ Workflow Steps
 
 11. Check to make sure the design meets the timing requirements. See [this FAQ](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/FAQ#question-2) to see how to do this.
 
-12. Program the FPGA. Copy the bitstream file and `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
+12. Program the FPGA. Copy the `config_writes.sh` script into the `$NF_DESIGN_DIR/bitfiles` directory.
 
     `$ cd $NF_DESIGN_DIR/bitfiles`
 
-    `$ cp ../hw/project/simple_sume_switch.runs/impl_1/top.bit ./ && mv top.bit ${P4_PROJECT_NAME}.bit`
+    `$ mv simple_sume_switch.bit ${P4_PROJECT_NAME}.bit`
 
     `$ cp $P4_PROJECT_DIR/testdata/config_writes.sh ./`
 
