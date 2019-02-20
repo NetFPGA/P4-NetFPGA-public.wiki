@@ -229,15 +229,15 @@ What to do:
 
 2. **Complete tcp_monitor.p4** - a skeleton P4 program has been provided for you in `$P4_PROJECT_DIR/src/tcp_monitor.p4`. `TopParser` and `TopDeparser` are already complete. `TopPipe` (i.e. the match-action pipeline) has all of the necessary tables and actions defined. Your job is to fill in the control flow to implement the tcp_monitor program. 
 
-3. **Review gen_testdata.py** - this time we have completed the `gen_testdata.py` script for you, but ask that you review how it uses python's scapy module to generate the flows.
+3. **Review gen_testdata.py** - we have completed the `gen_testdata.py` script for you, but ask that you review how it uses python's scapy module to generate the flows.
 
-4. Follow steps 4 - 12 as listed in the "Switch Calculator" tutorial above.
+4. Follow steps 4 - 13 as listed in the "Switch Calculator" tutorial above.
 
 5. Hardware testing! `$ cd $P4_PROJECT_DIR/sw/hw_test_tool` and open up two terminal windows:
 
     * In one terminal, run the `view_dist.py` script which will periodically read the flow size distribution from the switch and display it as a histogram.
 
-    * In the other terminal, run `$ sudo bash` then run the `tcp_monitor_tester.py` script, which initiates a command line interface that allows you to send TCP flows through the switch
+    * In the other terminal, run `$ sudo bash` then run the `tcp_monitor_tester.py` script, which initiates a command line interface that allows you to send TCP flows through the switch. Type `help` to see options.
 
     Make sure that the histogram is being updated as you would expect. Note that if you try to send too many concurrent flows through the switch, some will hash to the same `byte_cnt` register entry which will skew the results.
 
@@ -248,7 +248,7 @@ What to do:
 Assignment 3: In-band Network Telemetry (INT)
 ---------------------------------------------
 
-In this assignment you will write a P4 program to implement basic [INT](http://p4.org/p4/inband-network-telemetry/) support for the NetFPGA SUME platform. INT is quickly becoming one of the most popular applications for programmable data-planes, and it's all about gaining more visibility into your network. There are different ways of adding support for INT, but in this tutorial we will roughly base our implementation on the [current INT specification](http://p4.org/wp-content/uploads/fixed/INT/INT-current-spec.pdf). 
+In this assignment you will write a P4 program to implement basic [INT](http://p4.org/p4/inband-network-telemetry/) support for the NetFPGA SUME platform. INT is quickly becoming one of the most popular applications for programmable data-planes, and it's all about gaining more visibility into your network. There are different ways of adding support for INT, but in this tutorial we will roughly base our implementation on this [INT specification](https://p4.org/assets/INT-current-spec.pdf).
 
 The basic idea is as follows:
 
@@ -284,11 +284,12 @@ header int_h {
 }
 ```
 
-* Our INT implementation will support gathering 4 types of metadata from the switch:
+* Our INT implementation will support gathering 5 types of metadata from the switch:
     * SwitchID
     * Ingress Port
-    * Egress Port
+    * Egress Queue Occupancy
     * Ingress Timestamp
+    * Egress Port
 
 * Upon receiving the final packet, the INT sink end host will extract the resulting metadata.
 
@@ -301,12 +302,12 @@ What to do:
 
 3. **Review gen_testdata.py**
 
-4. Follow steps 4 - 12 as listed in the "Switch Calculator" tutorial above.
+4. Follow steps 4 - 13 as listed in the "Switch Calculator" tutorial above.
 
 5. Hardware testing! `$ cd $P4_PROJECT_DIR/sw/hw_test_tool` and open up two terminal windows:
 
     * In one terminal run `$ sudo bash` then run `# ./rcv_int`, which receives, parses, and prints received INT packets.
 
-    * In the other terminal run `$ sudo bash` then run `# ./int_tester.py`, which allows you to send INT packets with a particular instruction bitmask into the switch. For example, `testing> run_test 0b11001` will submit an INT that requests to switch to insert the switchID, ingress port, and egress port into the packet. Type `testing> help run_test` to see documentation about the command.
+    * In the other terminal run `$ sudo bash` then run `# ./int_tester.py`, which allows you to send INT packets with a particular instruction bitmask into the switch. For example, `testing> run_test 0b11001` will submit an INT  packet that requests to switch to insert the switchID, ingress port, and egress port into the packet. Type `testing> help run_test` to see documentation about the command.
 
 If the switch appears to be working congratulations! You've completed the assignment.
