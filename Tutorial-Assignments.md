@@ -19,7 +19,7 @@ In this Lab session you will have the opportunity to complete the following thre
 Set Up
 ------
 
-These tutorial assignments require a machine equipped with both a SUME board and a dual port 10G NIC connected as shown below.
+The hardware testing component of these tutorial assignments require a machine equipped with both a SUME board and a dual port 10G NIC connected as shown below.
 
 ```
 10G NIC           SUME
@@ -43,11 +43,18 @@ eth2 --<======>-- nf1
 Development Process
 -------------------
 
-To complete these assignments you will need to flush out the remainder of the provided P4 programs, run simulations to verify correct functionality, and perform hardware testing with a NetFPGA SUME board. You will do your development, debugging, and bitstream generation on a google compute instance. Then when you are ready to perform hardware testing, notify an instructor who will then give you access to a machine with a SUME board.
+To complete these assignments you will need to flush out the remainder of the provided P4 programs, run simulations to verify correct functionality, and perform hardware testing with a NetFPGA SUME board.
+
+You can use ONE of the following options to complete the development for these assignments:
+* Virtual machine provided by instructors. Ask an instructor if you do not already have the VM image.
+* Google compute instance. Ask an instructor for an SSH key if you do not already have one.
+* Your own Linux box with all the [dependencies](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Getting-Started) installed as well as the [P4-NetFPGA-live](https://github.com/NetFPGA/P4-NetFPGA-live) repository.
+
+After you have completed the P4 program for an assignment and your simulations are passing, ask an instructor for access to a remote machine that has a SUME board installed so that you can perform the hardware testing component of the assignment.
 
 **Connecting to Google Compute Instance:**
 
-* You should have received an email from an instructor that contains a private RSA key. You will use this key and an ssh client to connect to the Google compute instance. If you do not have the key, the instructors should have some USB sticks with the key. Change the permissions on the key to read only: `$ chmod 400 ~/.ssh/p4-netfpga-ssh-key`. On UNIX workstations use the following command to connect to an instance:
+* You will use the SHH key provided by an instructor to connect to the Google compute instance. If you do not have the key, the instructors should have some USB sticks with the key. Change the permissions on the key to read only: `$ chmod 400 ~/.ssh/p4-netfpga-ssh-key`. On UNIX workstations use the following command to connect to an instance:
 
     `$ ssh -i ~/.ssh/p4-netfpga-ssh-key p4user@<IP_ADDRESS>`
 
@@ -64,7 +71,7 @@ To complete these assignments you will need to flush out the remainder of the pr
 Assignment 1: Switch Calculator
 -------------------------------
 
-This is a simple tutorial which demonstrates many of the basic features of the P4->NetFPGA workflow. In this assignment, you will write a P4 program that configures the NetFPGA SUME switch to act as a simple calculator and key-value store. 
+This is a simple exercise which demonstrates many of the basic features of the P4->NetFPGA workflow. In this assignment, you will write a P4 program that configures the NetFPGA SUME switch to act as a simple calculator and key-value store. 
 
 The operations that will be supported are:
 
@@ -106,7 +113,7 @@ To complete this assignment you will need to do the following:
 
 2. **Complete switch_calc.p4** - a skeleton P4 program has been provided for you in `$P4_PROJECT_DIR/src/switch_calc.p4`. `TopParser` and `TopDeparser` are already complete. `TopPipe` (i.e. the match-action pipeline) has all of the necessary tables and actions defined. Your job is to fill in the control flow to implement the switch_calc program. Note that the commands.txt file in the same directory fills the entries in the `lookup_table`.
 
-3. **Review gen_testdata.py** - this is the python script that generates the test data (i.e. applied/expected packets and metadata) to be used in the simulations that verify functionality. The file in located in `$P4_PROJECT_DIR/testdata/`.
+3. **Review gen_testdata.py** - this is the python script that generates the test data (i.e. applied/expected packets and metadata) to be used in the simulations that verify functionality. The file is located in `$P4_PROJECT_DIR/testdata/`.
 
 4. Run the P4-SDNet compiler to generate the resulting HDL and an initial simulation framework: 
 
@@ -144,7 +151,9 @@ To complete this assignment you will need to do the following:
 
     Also run the `sim_switch_ctrlWrites` simulation, which demonstrates how to read/write registers in the SUME simulations. Remember to run `make` in this test directory as well.
 
-10. Compile the bitstream:
+    If all simulations pass and you don't plan to perform hardware testing then you are done with this assignment. Otherwise, move onto the next step.
+
+10. Compile the bitstream. WARNING: Do NOT try to do this on the tutorial VM or the Google compute instances. Those machines are to be used for running simulations only. If you'd like to perform hardware testing ask an instructor for access to a remote machine that has a SUME board installed and skip to step 13. If you are using your own machine and you have all the necessary licenses installed, feel free to compile the bitstream using the following command:
 
     `$ cd $NF_DESIGN_DIR && make`
 
@@ -154,23 +163,13 @@ To complete this assignment you will need to do the following:
 
     `$ cd $NF_DESIGN_DIR/bitfiles`
 
-    `$ cp ../hw/project/simple_sume_switch.runs/impl_1/top.bit ./ && mv top.bit ${P4_PROJECT_NAME}.bit`
+    `$ mv simple_sume_switch.bit ${P4_PROJECT_NAME}.bit`
 
     `$ cp $P4_PROJECT_DIR/testdata/config_writes.sh ./`
 
-13. Move to hardware test machine and program FPGA.
+13. Move to hardware test machine and program FPGA. Make sure that the `P4_PROJECT_NAME` environment variable is set correctly in the `$SUME_FOLDER/tools/settings.sh` file. Source this `settings.sh` file.
 
-    On compute instance (ignore if not using Google Compute Instance):
-
-    `$ scp $NF_DESIGN_DIR/bitfiles/${P4_PROJECT_NAME}.bit p4user@<machine_name>.stanford.edu:$NF_DESIGN_DIR/bitfiles/`
-
-    `$ scp $NF_DESIGN_DIR/bitfiles/config_writes.sh p4user@<machine_name>.stanford.edu:$NF_DESIGN_DIR/bitfiles/`
-
-    `$ scp $P4_PROJECT_DIR/src/${P4_PROJECT_NAME}.p4 p4user@<machine_name>.stanford.edu:$P4_PROJECT_DIR/src/`
-
-    On hardware testing machine:
-
-    `$ cd $NF_DESIGN_DIR/bitfiles`
+    `$ cd $NF_DESIGN_DIR/bitfiles/solution/`
 
     `$ sudo bash`
 
