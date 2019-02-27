@@ -64,7 +64,9 @@ source /opt/Xilinx/SDNet/2018.2/settings64.sh
 export XILINXD_LICENSE_FILE= ...
 
 # set DISPLAY env variable so that xsct works properly from cmdline
-export DISPLAY=dummy
+if [ -z "$DISPLAY" ]; then
+    export DISPLAY=dummy
+fi
 
 ```
 
