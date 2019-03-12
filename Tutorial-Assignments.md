@@ -153,7 +153,7 @@ To complete this assignment you will need to do the following:
 
     If all simulations pass and you don't plan to perform hardware testing then you are done with this assignment. Otherwise, move onto the next step.
 
-10. Compile the bitstream. WARNING: Do NOT try to do this on the tutorial VM or the Google compute instances. Those machines are to be used for running simulations only. If you'd like to perform hardware testing ask an instructor for access to a remote machine that has a SUME board installed and skip to step 13. If you are using your own machine and you have all the necessary licenses installed, feel free to compile the bitstream using the following command:
+10. Compile the bitstream.
 
     `$ cd $NF_DESIGN_DIR && make`
 
@@ -167,7 +167,7 @@ To complete this assignment you will need to do the following:
 
     `$ cp $P4_PROJECT_DIR/testdata/config_writes.sh ./`
 
-13. Move to hardware test machine and program FPGA. Make sure that the `P4_PROJECT_NAME` environment variable is set correctly in the `$SUME_FOLDER/tools/settings.sh` file. Source this `settings.sh` file.
+13. Program FPGA. Make sure that the `P4_PROJECT_NAME` environment variable is set correctly in the `$SUME_FOLDER/tools/settings.sh` file. Source this `settings.sh` file.
 
     `$ cd $NF_DESIGN_DIR/bitfiles/solution/`
 
