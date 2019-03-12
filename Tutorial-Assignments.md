@@ -38,6 +38,8 @@ eth2 --<======>-- nf1
 
 ---
 
+<!---
+
 Development Process
 -------------------
 
@@ -63,6 +65,8 @@ After you have completed the P4 program for an assignment and your simulations a
     Then open your VNC client and connect to `localhost:1` using the password provided by the instructors.
 
 ---
+
+-->
 
 Assignment 1: Switch Calculator
 -------------------------------
