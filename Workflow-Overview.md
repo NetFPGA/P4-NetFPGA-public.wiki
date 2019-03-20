@@ -418,7 +418,7 @@ Language Feature                 | Notes
 ---------------------------------|------
 Extern method invocation         | Unsupported, expect for `packet_in` extern methods
 `verify`                         | Unsupported, used for errors
-`packet_in.extract(header, size) | Unsupported, used for `varbit`
+`packet_in.extract(header, size)`| Unsupported, used for `varbit`
 `packet_in.length`               | Unsupported, use `sume_metadata.pkt_len`
 
 #### Control Region
