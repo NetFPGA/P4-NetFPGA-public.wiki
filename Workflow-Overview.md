@@ -354,13 +354,87 @@ The tools generate an interactive command line environment that can be used to q
 Limitations
 -----------
 
-* `lpm` and `ternary` tables have only been lightly tested. Community support is solicited in developing projects and test cases for these table types.
+* `lpm` tables are not well supported in SDNet. We recommend you use `ternary` tables instead.
 
 * Registers that are accessed from the control plane must be limited to 32-bits wide. As this is the width of the SUME control data bus.
 
 * All P4 designs must have at least one table or extern function with a control interface. This is because the HDL wrapper module currently assumes the SimpleSumeSwitch module will have an AXI-Lite control interface.
 
 * See the [github repo issues page](https://github.com/NetFPGA/P4-NetFPGA-live/issues) for more issues.
+
+### Missing P4 features in p4c-sdnet (v2018.2)
+
+#### Base Types
+
+Language Feature | Notes
+-----------------|------
+`error` type     | Unsupported, use custom metadata fields instead
+`varbit<n>`      | Unsupported, for variable length bit strings
+
+#### Derived Types
+
+Language Feature | Notes
+-----------------|------
+`tuple` type     | Partial support, syntax: `tuple<bit<>, bit<>>`
+`extern` objects | Only `packet_in`, `packet_out`, `packet_mod`; extern *functions* are supported
+
+#### Expressions
+
+Language Feature  | Notes
+------------------|------
+On `error` types  | Because `error` type is not supported
+On `varibit` types| Because `varbit` type is not supported
+tuples of sets    | Unsupported
+
+#### Unsigned Binary Arithmetic
+
+Language Feature  | Notes
+------------------|------
+division          | `/` operator, only allowed if it evaluates to a constant at compile time
+modulo            | `%` operator, only allowed if it evaluates to a constant at compile time
+
+#### Binary Arithmetic
+
+Language Feature  | Notes
+------------------|------
+multiplication    | `*` operator, at least one operand must be constant power of 2
+
+#### Bitwise Operators
+
+Language Feature  | Notes
+------------------|------
+Shift right       | `>>` operator, only for unsigned on LHS
+
+
+#### Statements
+
+Language Feature  | Notes
+------------------|------
+`return`          | Unsupported, `exit` statement is supported
+
+#### Parser Region
+
+Language Feature                 | Notes
+---------------------------------|------
+Extern method invocation         | Unsupported, expect for `packet_in` extern methods
+`verify`                         | Unsupported, used for errors
+`packet_in.extract(header, size) | Unsupported, used for `varbit`
+`packet_in.length`               | Unsupported, use `sume_metadata.pkt_len`
+
+#### Control Region
+
+Language Feature                 | Notes
+---------------------------------|------
+Mixed table match types          | All table match types must be the same
+Static table entries             | Unsupported, entries must be populated by control-plane
+Extern function invocations      | Not allowed in parser or deparser, not allowed in actions that are part of a match-action event
+
+#### Annotations
+
+Language Feature  | Notes
+------------------|------
+`@name`           | Unsupported, used for control API to enforce user names
+`@atomic`         | Unsupported
 
 ---
 
