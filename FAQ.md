@@ -32,10 +32,24 @@ Question 2
 ----------
 How can I check if my design meets the timing requirements?
 
-**A:** This is one of those details in FPGA design that is largely quoted as one of the most difficult problems to solve. There are lots of great online references that explain what it means to make a design "meet timing". [Here](https://embeddedmicro.com/tutorials/mojo/timing) is a great place to start. You can check if your design meets timing after you have run "place and route" or implementation. Generating the bitstream consists of running synthesis then implementation then bitstream generation. So after you've run `$ make` in $NF_DESIGN_DIR open up the Vivado project and check if there are any "Failed Routes":
+**A:** This is one of those details in FPGA design that is largely quoted as one of the most difficult problems to solve. There are lots of great online references that explain what it means to make a design "meet timing". [Here](https://embeddedmicro.com/tutorials/mojo/timing) is a great place to start. You can check if your design meets timing after you have run "place and route" or implementation. Generating the bitstream consists of running synthesis then implementation then bitstream generation. So after you've run `$ make` in $NF_DESIGN_DIR open up the Vivado generated timing report and check the timing results.
 
-`$ vivado $NF_DESIGN_DIR/hw/project/simple_sume_switch.xpr`
+```
+$ vi $NF_DESIGN_DIR/hw/project/simple_sume_switch.runs/impl_1/top_timing_summary_postroute_physopted.rpt
+```
 
-The "Failed Routes" will be indicated in the "Design Runs" window as indicated at the bottom right of the screen shot below.
+Search for the following timing summary:
 
-![Vivado Project Screenshot](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/vivado_project.png)
+```
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------
+      0.027        0.000                      0               725931        0.010        0.000                      0               725821        0.000        0.000                       0                370726
+
+
+All user specified timing constraints are met.
+```
