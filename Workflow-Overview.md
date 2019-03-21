@@ -427,7 +427,7 @@ Language Feature                 | Notes
 ---------------------------------|------
 Mixed table match types          | All table match types must be the same
 Static table entries             | Unsupported, entries must be populated by control-plane
-Extern function invocations      | Not allowed in parser or deparser, not allowed in actions that are part of a match-action event
+Extern function invocations      | Not allowed in parser or deparser, can only be invoked directly in control block `apply{}` statement
 
 #### Annotations
 
