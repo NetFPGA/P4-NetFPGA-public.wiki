@@ -169,7 +169,7 @@ To complete this assignment you will need to do the following:
 
 13. Program FPGA. Make sure that the `P4_PROJECT_NAME` environment variable is set correctly in the `$SUME_FOLDER/tools/settings.sh` file. Source this `settings.sh` file.
 
-    `$ cd $NF_DESIGN_DIR/bitfiles/solution/`
+    `$ cd $NF_DESIGN_DIR/bitfiles/`
 
     `$ sudo bash`
 
