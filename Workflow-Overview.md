@@ -212,23 +212,13 @@ Debugging P4 Programs
 
 If you do enough P4 development, chances are you will need to do debugging at some point. This section is meant to provide you with some debugging tips. 
 
-SDNet produces two implementations of your P4 program: an HDL implementation and a C++ model. In order to compare the output of the C++ model to the output of the HDL implementation do the following:
+SDNet produces two implementations of your P4 program: an HDL implementation and a C++ model. Running the C++ model is useful for a couple of reasons: (1) it produces very verbose information about how packets are being processed, and (2) it produces a PCAP file that contains the expected output packets of the simulation `Packets_expected.pcap`. To generate and run the C++ model do the following:
 
 `$ cd $P4_PROJECT_DIR && make cpp_test`
 
-`$ cd nf_sume_sdnet_ip/SimpleSumeSwitch/`
-
-`$ ./vivado_sim.bash`
-
-This is useful for testing the functionality of the SDNet compiler because the output of the C++ model should always match the output of the HDL implementation. So if running the simulation above fails this could indicate an issue with the SDNet compiler, but it could also indicate another issue. For example, maybe you are trying to add more entries than your table can accommodate? To fix this you would need to increase the size of your table in your P4 program. Or perhaps the C++ model of any extern functions your are using are implemented incorrectly?
-
-Another reason the SDNet C++ model is useful is because it produces a PCAP file of the processed packets, `Packet_expect.pcap`. To produce the C++ model output PCAP file do the following:
-
-`$ cd $P4_PROJECT_DIR && make`
-
 `$ cd nf_sume_sdnet_ip/SimpleSumeSwitch/SimpleSumeSwitch.TB/`
 
-`$ ./compile`
+`$ ./compile.bash`
 
 `$ ./SimpleSumeSwitch`
 
