@@ -3,7 +3,7 @@
 IP Checksum Extern
 ==================
 
-**Description** - compute the IP checksum on the given IP header. Does not currently support IP headers with options.
+**Description** - compute the IP checksum on the given IP header. Does not currently support IP headers with options. This function will set the provided `hdrChecksum` field to 0 while it is computing the `result`.
 
 **Instantiation**:
 
