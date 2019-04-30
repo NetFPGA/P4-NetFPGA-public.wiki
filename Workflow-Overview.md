@@ -328,6 +328,8 @@ Command                 | Description
 
 If a P4 program instantiates an extern function with a control width greater than 0 the P4->NetFPGA tools will automatically generate a `<prefix_name>_cpu_regs` module that can be used in the extern module. It is designed to make it easy to expose control registers using the AXI-Lite interface.
 
+Externs must be pipelined: P4 may input data in any cycle, *not* only after the previous computation has finished. In addition to the reset, clock, input, and output signals, there is also an extra input bit `valid_in` and an extra output bit `valid_out`. The `valid_in` bit will be high when we have valid data to compute with (i.e. if it is not set, we can ignore that input). The `valid_out` bit should be set whenever the result of a valid input (i.e. of data that was input when `valid_in` was set) is ready -- this bit signals to P4 that it can take the data and resume execution of the caller pipeline.
+
 Users that implement new extern functions are highly encouraged to contribute them to the P4->NetFPGA project so others can use them as well.
 
 ---
