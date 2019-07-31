@@ -175,7 +175,27 @@ To complete this assignment you will need to do the following:
 
     `# bash program_switch.sh`
 
-    Note: Make sure that the configuration writes all succeed. If this is the first time programming the FPGA since the machine was last powered off it may need to be rebooted.
+    Note: Make sure that all the configuration writes succeed. If this is the first time you are programming the FPGA 
+    since the machine was last powered off then you might get `ERROR` messages stating `No such device`.
+
+    To resolve this, follow the below-mentioned steps:
+   
+    a. Reboot the Machine
+   
+    b. Execute the following commands (taken from Step 9 on Getting Started Page in this repo):
+    
+     `[root@nf-test109 ~]# cd $DRIVER_FOLDER`
+    
+     `[root@nf-test109 sume_riffa_v1_0_0]# make all`
+    
+     `[root@nf-test109 sume_riffa_v1_0_0]# make install`
+    
+     `[root@nf-test109 sume_riffa_v1_0_0]# modprobe sume_riffa`
+    
+     `[root@nf-test109 sume_riffa_v1_0_0]# lsmod | grep sume_riffa`
+
+    
+     c. Now, you will be able to see `nf0`, `nf1`, `nf2` and `nf3` ports in your `ifconfig` output. Re-execute the aforementioned commands in Step 13. This time the configuration writes & the loading bitstream process should succeed.
 
 14. Test the design on real hardware! Go to the `$P4_PROJECT_DIR/sw/CLI` directory and run the `P4_SWITCH_CLI.py` script. This initiates an interactive command line interface that you can use to interact with your switch (i.e. read/write registers, add/remove table entries, etc.). Type `help` to see the list of available commands. 
 
