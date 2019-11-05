@@ -17,6 +17,7 @@ This page describes the following aspects of the P4->NetFPGA workflow:
 * [P4->NetFPGA Extern Library](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#p4-netfpga-extern-library)
 * [API / CLI](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#api--cli)
 * [Limitations](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#limitations)
+* [SUME Event Switch Architecture](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/Workflow-Overview#sume-event-switch-architecture)
 
 ---
 
