@@ -529,6 +529,3 @@ The `gen_testdata.py` script can only be used to test the functionality of the S
 ```
 
 * You can also run the SUME simulations using the `--gui` option to view the simulation waveforms within a Vivado GUI, which can also be a useful way of debugging. For example, `$ cd $SUME_FOLDER && ./tools/scripts/nf_test.py sim --major switch --minor 2flows --gui`
-* You will need to connect via VNC to your development machine by first installing a [VNC client](https://www.realvnc.com/en/connect/download/viewer/) then starting the VNC server on your development machine: `$ vncserver`
-* Then you should be able to connect to `packet-X.stanford.edu:1` from within the VNC client.
-* Note that you may need to update your VNC server password before starting the server: `$ vncpasswd`
