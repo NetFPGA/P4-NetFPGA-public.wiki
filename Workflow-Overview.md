@@ -451,7 +451,7 @@ As part of an on-going research project, we've developed a new P4 programmable a
 
 Below is a block diagram of the SUME Event Switch Architecture:
 
-![SUME Event Switch]({{ site.baseurl }}/images/SUME-Event-Switch.png)
+![SUME Event Switch](https://github.com/NetFPGA/P4-NetFPGA-public/wiki/SUME-Event-Switch.png)
 
 Recall that the SDNet Pipeline is the HDL implementation of your P4 program. The Event Merger module is responsible for aggregating all simultaneous events into a single "packet" and forwarding the result to the SDNet pipeline. I say "packet" because if there are no ingress packet events then the Event Merger module will generate "ghost packets" with the metadata fields listed below. Ghost packets cannot be forwarded out of the ports, they will always be dropped at the output queues. That being said, a ghost packet can tell the Packet Generator module to generate a packet, which can be forwarded out of the switch.
 
